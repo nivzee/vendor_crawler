@@ -1,0 +1,1 @@
+export DATABASE_URL="postgresql://crawler_user:your_password@localhost/vendor_crawler"

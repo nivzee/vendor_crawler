@@ -1,0 +1,5877 @@
+# PROJECT AUDIT
+
+ROOT: /home/c/Desktop/Nivzee/vendor_crawler
+
+## TREE
+
+```text
+.
+├── .env
+├── .idea/
+    ├── .gitignore
+    ├── caches/
+        ├── deviceStreaming.xml
+    ├── misc.xml
+    ├── modules.xml
+    ├── vendor_crawler.iml
+    ├── workspace.xml
+├── ARCHITECTURE.md
+├── NEXT_STEPS.md
+├── PROJECT_STATE.md
+├── app/
+    ├── dashboard.py
+├── audit_project.py
+├── config/
+    ├── category_rules.json
+    ├── cities.csv
+    ├── intents.csv
+    ├── products.csv
+├── core/
+    ├── db.py
+    ├── dedupe.py
+    ├── domain_rules.py
+    ├── intelligence_rules.py
+    ├── models.py
+    ├── models.py.bak
+    ├── normalizer.py
+    ├── normalizer.py.bak
+├── crawlers/
+    ├── google_maps_crawler.py
+├── data/
+    ├── batch_6_7_remaining.csv
+    ├── batch_6_7_todo.csv
+    ├── batch_alc_vip.csv
+    ├── batch_bar_vip.csv
+    ├── batch_bep_banh.csv
+    ├── batch_ly_coc.csv
+    ├── cigar_keywords.csv
+    ├── dashboard_seed.csv
+    ├── image_requests/
+        ├── 20260508_013221_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_013347_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_013528_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_014154_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_070800_shallow-water chairs.jpg
+        ├── 20260508_072135_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_072143_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_072147_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_072759_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_073143_Built-In Bench Seating with Cushions.jpeg
+        ├── 20260508_074040_Built-In Bench Seating with Cushions.jpeg
+    ├── import_beer_quangninh.csv
+    ├── liquor_keywords.csv
+    ├── manual_search_results.csv
+    ├── premium_import_beer.csv
+    ├── processed/
+    ├── raw/
+    ├── review_queue_20260510_075909.xlsx
+    ├── review_queue_20260510_075940.xlsx
+    ├── review_queue_20260510_081715.xlsx
+    ├── review_queue_20260510_081909.xlsx
+    ├── review_queue_20260510_102256.xlsx
+    ├── rfq_campaign_1.xlsx
+    ├── rfq_targets_pool_furniture_20260509_222426.xlsx
+    ├── rfq_targets_pool_furniture_20260509_223334.xlsx
+    ├── rfq_targets_pool_furniture_20260510_064822.xlsx
+    ├── rfq_targets_pool_furniture_20260510_065004.xlsx
+    ├── rfq_targets_pool_furniture_20260510_070300.xlsx
+    ├── rfq_targets_pool_furniture_20260510_071826.xlsx
+    ├── ruou_mam.csv
+    ├── seed_horeca.csv
+    ├── seed_horeca_tmp.csv
+    ├── seed_horeca_tmp_2.csv
+    ├── seed_horeca_tmp_3.csv
+    ├── seed_horeca_tmp_4.csv
+    ├── seed_horeca_tmp_5.csv
+    ├── seed_horeca_tmp_6.csv
+    ├── seed_pool_furniture_precise.csv
+    ├── seed_products.csv
+    ├── seed_products_generated.csv
+    ├── seed_remaining.csv
+    ├── seeds/
+        ├── horeca_keywords.txt
+    ├── staging_vendor_review.xlsx
+    ├── task/
+        ├── Ut 6-14 Chưa Mua, Đã Có List Hàng v1.xlsx
+    ├── tobacco_keywords.csv
+├── logs/
+├── project_audit.txt
+├── requirements.txt
+├── scripts/
+    ├── 001_gen_keywords_from_excel.py
+    ├── 001_generate_seed_keywords.py
+    ├── 001_register_image_request.py
+    ├── 001_seed_products.py
+    ├── 002_analyze_image_request.py
+    ├── 002_crawl_google_maps.py
+    ├── 002b_crawl_google_search.py
+    ├── 002c_crawl_duckduckgo_search.py
+    ├── 002d_import_manual_search_results.py
+    ├── 003_extract_vendor_candidates.py
+    ├── 003_match_vendors_from_image.py
+    ├── 003b_score_vendor_candidates.py
+    ├── 003c_extract_search_vendor_candidates.py
+    ├── 004_add_vendor_product.py
+    ├── 004_promote_to_core.py
+    ├── 004_promote_to_core.py.bak
+    ├── 004_promote_to_core.py.bak2
+    ├── 004b_cleanup_core_vendors.py
+    ├── 004b_cleanup_core_vendors.py.bak
+    ├── 005_auto_extract_vendor_products.py
+    ├── 005_export_staging_review.py
+    ├── 006_enqueue_crawl_job.py
+    ├── 006_google_lens_search.py
+    ├── 007_crawl_worker.py
+    ├── 008_enrich_vendor_contacts.py
+    ├── 008b_enrich_vendor_websites.py
+    ├── 009_google_maps_detail_extractor.py
+    ├── 009b_classify_from_website.py
+    ├── 009c_finalize_vendor_decision.py
+    ├── 010_generate_rfq_targets.py
+    ├── 010_generate_rfq_targets_v2.py
+    ├── 010b_export_review_queue.py
+    ├── 010c_import_review_decisions.py
+    ├── 011_generate_rfq_message.py
+    ├── 012_export_rfq_campaign.py
+    ├── init_db.py
+├── services/
+    ├── image_sourcing/
+        ├── __init__.py
+        ├── image_analyzer.py
+        ├── prompt_builder.py
+```
+
+## PYTHON FILE CONTENTS
+
+
+
+### FILE: app/dashboard.py
+
+```python
+import sys
+import subprocess
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+import pandas as pd
+import streamlit as st
+from sqlalchemy import text
+
+from core.db import engine
+
+
+PRODUCTS_FILE = Path("config/products.csv")
+CITIES_FILE = Path("config/cities.csv")
+INTENTS_FILE = Path("config/intents.csv")
+
+
+def ensure_config_files():
+    PRODUCTS_FILE.parent.mkdir(exist_ok=True)
+
+    if not PRODUCTS_FILE.exists():
+        PRODUCTS_FILE.write_text(
+            "product_group,brand\n"
+            "beer,Peroni\n"
+            "beer,Corona beer\n"
+            "liquor,rượu mầm\n"
+            "tobacco,Marlboro\n"
+            "cigar,Cohiba\n",
+            encoding="utf-8",
+        )
+
+    if not CITIES_FILE.exists():
+        CITIES_FILE.write_text(
+            "city\n"
+            "Vân Đồn\n"
+            "Quảng Ninh\n"
+            "Hạ Long\n"
+            "Hải Phòng\n"
+            "Hà Nội\n"
+            "TP HCM\n",
+            encoding="utf-8",
+        )
+
+    if not INTENTS_FILE.exists():
+        INTENTS_FILE.write_text(
+            "intent\n"
+            "đại lý\n"
+            "nhà phân phối\n"
+            "wholesaler\n"
+            "supplier\n"
+            "cửa hàng\n",
+            encoding="utf-8",
+        )
+
+
+def read_csv(path):
+    if not path.exists():
+        return pd.DataFrame()
+    return pd.read_csv(path)
+
+
+def save_csv(df, path):
+    df.to_csv(path, index=False, encoding="utf-8")
+
+
+def run_command(cmd):
+    result = subprocess.run(
+        cmd,
+        shell=True,
+        text=True,
+        capture_output=True,
+    )
+    return result.returncode, result.stdout, result.stderr
+
+
+def query_df(sql, params=None):
+    with engine.begin() as conn:
+        return pd.read_sql(text(sql), conn, params=params or {})
+
+
+def execute_sql(sql, params=None):
+    with engine.begin() as conn:
+        conn.execute(text(sql), params or {})
+
+
+def generate_seed_from_config(output_file="data/dashboard_seed.csv"):
+    products = read_csv(PRODUCTS_FILE)
+    cities = read_csv(CITIES_FILE)
+    intents = read_csv(INTENTS_FILE)
+
+    rows = []
+    seen = set()
+
+    for _, p in products.iterrows():
+        for _, c in cities.iterrows():
+            for _, i in intents.iterrows():
+                product_group = str(p["product_group"]).strip()
+                brand = str(p["brand"]).strip()
+                city = str(c["city"]).strip()
+                intent = str(i["intent"]).strip()
+
+                if not product_group or not brand or not city or not intent:
+                    continue
+
+                keyword = f"{intent} {brand} {city}"
+                key = (product_group.lower(), keyword.lower())
+
+                if key in seen:
+                    continue
+
+                seen.add(key)
+
+                rows.append({
+                    "product_group": product_group,
+                    "keyword": keyword,
+                })
+
+    Path("data").mkdir(exist_ok=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(output_file, index=False, encoding="utf-8")
+    return output_file, df
+
+
+ensure_config_files()
+
+st.set_page_config(
+    page_title="Vendor Crawler Dashboard",
+    layout="wide",
+)
+
+st.title("Vendor Crawler Dashboard")
+
+
+tab_products, tab_crawl, tab_jobs, tab_review, tab_vendors, tab_rfq, tab_stats, tab_image = st.tabs([
+    "Products",
+    "Crawl",
+    "Jobs",
+    "Review",
+    "Vendors",
+    "RFQ Outreach",
+    "Stats",
+    "Image Sourcing",
+])
+
+
+with tab_products:
+    st.subheader("Products / Brands")
+
+    products_df = read_csv(PRODUCTS_FILE)
+    st.dataframe(products_df, width="stretch")
+
+    with st.form("add_product"):
+        col1, col2 = st.columns(2)
+
+        with col1:
+            product_group = st.selectbox(
+                "Product group",
+                ["beer", "liquor", "tobacco", "cigar", "other"],
+            )
+
+        with col2:
+            brand = st.text_input("Brand / product name")
+
+        submitted = st.form_submit_button("Add product")
+
+        if submitted and brand.strip():
+            new_row = pd.DataFrame([{
+                "product_group": product_group,
+                "brand": brand.strip(),
+            }])
+
+            products_df = pd.concat([products_df, new_row], ignore_index=True)
+            products_df = products_df.drop_duplicates()
+            save_csv(products_df, PRODUCTS_FILE)
+
+            st.success("Product added. Refresh page if table does not update.")
+
+    st.divider()
+
+    st.subheader("Cities")
+
+    cities_df = read_csv(CITIES_FILE)
+    st.dataframe(cities_df, width="stretch")
+
+    with st.form("add_city"):
+        city = st.text_input("City / location")
+        submitted = st.form_submit_button("Add city")
+
+        if submitted and city.strip():
+            cities_df = pd.concat(
+                [cities_df, pd.DataFrame([{"city": city.strip()}])],
+                ignore_index=True,
+            )
+            cities_df = cities_df.drop_duplicates()
+            save_csv(cities_df, CITIES_FILE)
+
+            st.success("City added.")
+
+    st.divider()
+
+    st.subheader("Search intents")
+
+    intents_df = read_csv(INTENTS_FILE)
+    st.dataframe(intents_df, width="stretch")
+
+
+with tab_crawl:
+    st.subheader("Generate Keywords")
+
+    if st.button("Generate seed from config"):
+        output_file, seed_df = generate_seed_from_config()
+        st.success(f"Generated {len(seed_df)} keywords: {output_file}")
+        st.dataframe(seed_df.head(100), width="stretch")
+
+    st.divider()
+
+    st.subheader("Run Crawl Directly")
+
+    seed_file = st.text_input("Seed file", "data/dashboard_seed.csv")
+    limit_keywords = st.number_input(
+        "Limit keywords",
+        min_value=1,
+        max_value=10000,
+        value=20,
+    )
+    max_results = st.number_input(
+        "Max results per keyword",
+        min_value=1,
+        max_value=50,
+        value=5,
+    )
+    headless = st.checkbox("Headless", value=True)
+
+    if st.button("Start crawl directly"):
+        cmd = (
+            f"python -m scripts.002_crawl_google_maps "
+            f"--seed {seed_file} "
+            f"--limit-keywords {limit_keywords} "
+            f"--max-results {max_results}"
+        )
+
+        if headless:
+            cmd += " --headless"
+
+        st.code(cmd)
+
+        with st.spinner("Crawling..."):
+            code, out, err = run_command(cmd)
+
+        st.text_area("stdout", out, height=300)
+
+        if err:
+            st.text_area("stderr", err, height=200)
+
+        if code == 0:
+            st.success("Crawl finished")
+        else:
+            st.error("Crawl failed")
+
+    st.divider()
+
+    st.subheader("Pipeline")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        if st.button("Extract candidates"):
+            code, out, err = run_command("python -m scripts.003_extract_vendor_candidates")
+            st.text_area("Extract output", out + "\n" + err, height=250)
+
+    with col2:
+        if st.button("Promote to core"):
+            code, out, err = run_command("python -m scripts.004_promote_to_core")
+            st.text_area("Promote output", out + "\n" + err, height=250)
+
+    with col3:
+        if st.button("Export review Excel"):
+            code, out, err = run_command("python -m scripts.005_export_staging_review")
+            st.text_area("Export output", out + "\n" + err, height=250)
+
+
+with tab_jobs:
+    st.subheader("Create Crawl Job")
+
+    job_seed_file = st.text_input("Job seed file", "data/dashboard_seed.csv")
+    job_name = st.text_input("Job name", "dashboard crawl job")
+    job_limit_keywords = st.number_input(
+        "Job limit keywords",
+        min_value=1,
+        max_value=10000,
+        value=20,
+    )
+
+    if st.button("Enqueue crawl job"):
+        cmd = (
+            f'python -m scripts.006_enqueue_crawl_job '
+            f'--seed "{job_seed_file}" '
+            f'--name "{job_name}" '
+            f'--limit-keywords {job_limit_keywords}'
+        )
+
+        st.code(cmd)
+
+        code, out, err = run_command(cmd)
+        st.text_area("Enqueue output", out + "\n" + err, height=180)
+
+        if code == 0:
+            st.success("Job enqueued")
+        else:
+            st.error("Failed to enqueue job")
+
+    st.divider()
+
+    st.subheader("Crawl Jobs")
+
+    jobs_df = query_df("""
+        SELECT
+            id,
+            name,
+            status,
+            total_items,
+            completed_items,
+            failed_items,
+            created_at,
+            started_at,
+            finished_at
+        FROM core.crawl_jobs
+        ORDER BY id DESC
+        LIMIT 100
+    """)
+
+    st.dataframe(jobs_df, width="stretch")
+
+    st.divider()
+
+    st.subheader("Run Worker")
+
+    if st.button("Run one pending job"):
+        code, out, err = run_command("python -m scripts.007_crawl_worker")
+
+        st.text_area(
+            "Worker output",
+            out + "\n" + err,
+            height=300,
+        )
+
+        if code == 0:
+            st.success("Worker finished")
+        else:
+            st.error("Worker failed")
+
+    st.divider()
+
+    st.subheader("Job Items")
+
+    default_job_id = 1
+
+    if not jobs_df.empty:
+        default_job_id = int(jobs_df.iloc[0]["id"])
+
+    selected_job_id = st.number_input(
+        "Job ID",
+        min_value=1,
+        value=default_job_id,
+    )
+
+    items_df = query_df(
+        """
+        SELECT
+            id,
+            keyword,
+            status,
+            result_count,
+            error,
+            started_at,
+            finished_at
+        FROM core.crawl_job_items
+        WHERE job_id = :job_id
+        ORDER BY id ASC
+        LIMIT 500
+        """,
+        {"job_id": int(selected_job_id)},
+    )
+
+    st.dataframe(items_df, width="stretch")
+
+
+with tab_review:
+    st.subheader("Vendor Candidates")
+
+    status_filter = st.selectbox(
+        "Status",
+        ["all", "new", "promoted", "rejected", "reviewed"],
+    )
+
+    sql = """
+        SELECT
+            id,
+            name,
+            normalized_name,
+            phone,
+            address,
+            website,
+            product_group,
+            product_keyword,
+            confidence_score,
+            status
+        FROM staging.vendor_candidates
+    """
+
+    params = {}
+
+    if status_filter != "all":
+        sql += " WHERE status = :status"
+        params["status"] = status_filter
+
+    sql += " ORDER BY confidence_score DESC, id DESC LIMIT 500"
+
+    df = query_df(sql, params)
+
+    st.dataframe(df, width="stretch")
+
+    st.divider()
+
+    st.subheader("Manual action")
+
+    candidate_id = st.number_input("Candidate ID", min_value=1, value=1)
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if st.button("Reject candidate"):
+            execute_sql(
+                "UPDATE staging.vendor_candidates SET status='rejected' WHERE id=:id",
+                {"id": int(candidate_id)},
+            )
+            st.success("Rejected")
+
+    with col2:
+        if st.button("Mark as new"):
+            execute_sql(
+                "UPDATE staging.vendor_candidates SET status='new' WHERE id=:id",
+                {"id": int(candidate_id)},
+            )
+            st.success("Marked as new")
+
+
+with tab_vendors:
+    st.subheader("Approved Vendors")
+
+    search = st.text_input("Search vendor")
+    category = st.selectbox(
+        "Category",
+                [
+            "all",
+            "pool_furniture",
+            "hk_chemical",
+            "walkie",
+            "linen",
+            "kitchen",
+            "banquet",
+            "front_office",
+            "minibar",
+            "hotel_supplies",
+            "resort_supplies",
+        ]
+    )
+
+    sql = """
+        SELECT
+            id,
+            name,
+            normalized_name,
+            phone,
+            address,
+            website,
+            email,
+            facebook_url,
+            category,
+            preferred_supplier,
+            blacklist,
+            response_score,
+            status,
+            sourcing_priority,
+            sourcing_note,
+            quotation_status
+        FROM core.vendors
+        WHERE 1=1
+    """
+
+    params = {}
+
+    if search.strip():
+        sql += """
+            AND (
+                name ILIKE :search
+                OR phone ILIKE :search
+                OR address ILIKE :search
+            )
+        """
+        params["search"] = f"%{search.strip()}%"
+
+    if category != "all":
+        sql += " AND category = :category"
+        params["category"] = category
+
+    sql += " ORDER BY id DESC LIMIT 1000"
+
+    vendors_df = query_df(sql, params)
+
+    st.dataframe(vendors_df, width="stretch")
+
+    st.divider()
+
+    st.subheader("Vendor Actions")
+
+    vendor_action_id = st.number_input(
+        "Vendor ID",
+        min_value=1,
+        value=1,
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        if st.button("Toggle Preferred Supplier"):
+
+            execute_sql("""
+                UPDATE core.vendors
+                SET preferred_supplier = NOT preferred_supplier
+                WHERE id = :id
+            """, {
+                "id": int(vendor_action_id)
+            })
+
+            st.success("Updated")
+            st.rerun()
+
+    with col2:
+        if st.button("Toggle Blacklist"):
+
+            execute_sql("""
+                UPDATE core.vendors
+                SET blacklist = NOT blacklist
+                WHERE id = :id
+            """, {
+                "id": int(vendor_action_id)
+            })
+
+            st.success("Updated")
+            st.rerun()
+
+    with col3:
+        if st.button("Boost Response Score"):
+
+            execute_sql("""
+                UPDATE core.vendors
+                SET response_score = response_score + 1
+                WHERE id = :id
+            """, {
+                "id": int(vendor_action_id)
+            })
+
+            st.success("Updated")
+            st.rerun()
+
+        csv_data = vendors_df.to_csv(index=False).encode("utf-8")
+
+        st.download_button(
+            "Download vendors CSV",
+            csv_data,
+            "vendors.csv",
+            "text/csv",
+        )
+
+with tab_rfq:
+    st.subheader("RFQ Outreach Queue")
+
+    campaigns_df = query_df("""
+        SELECT
+            id,
+            name
+        FROM core.rfq_campaigns
+        ORDER BY id DESC
+    """)
+
+    if campaigns_df.empty:
+        st.info("No RFQ campaigns yet.")
+
+    else:
+        campaign_options = {
+            f"{row['id']} - {row['name']}": row["id"]
+            for _, row in campaigns_df.iterrows()
+        }
+
+        selected_campaign = st.selectbox(
+            "Campaign",
+            list(campaign_options.keys())
+        )
+
+        campaign_id = campaign_options[selected_campaign]
+
+        rfq_df = query_df("""
+            SELECT
+                t.id,
+                v.name AS vendor_name,
+                t.channel,
+                t.contact_value,
+                t.send_status,
+
+                (
+                    SELECT m.message_text
+                    FROM core.rfq_messages m
+                    WHERE m.target_id = t.id
+                      AND m.direction = 'outbound'
+                    ORDER BY m.id DESC
+                    LIMIT 1
+                ) AS message_text
+
+            FROM core.rfq_targets t
+
+            JOIN core.vendors v
+              ON v.id = t.vendor_id
+
+            WHERE t.campaign_id = :campaign_id
+
+            ORDER BY t.id DESC
+            LIMIT 500
+        """, {
+            "campaign_id": int(campaign_id)
+        })
+
+        st.write(f"Targets: {len(rfq_df)}")
+
+        status_filter = st.selectbox(
+            "Send status",
+            ["all", "pending", "sent"],
+        )
+
+        if status_filter != "all":
+            rfq_df = rfq_df[
+                rfq_df["send_status"] == status_filter
+            ]
+
+        for _, row in rfq_df.iterrows():
+
+            with st.container(border=True):
+
+                st.subheader(row["vendor_name"])
+
+                c1, c2, c3 = st.columns([1, 2, 1])
+
+                with c1:
+                    st.write("Channel")
+                    st.code(row["channel"])
+
+                with c2:
+                    st.write("Contact")
+
+                    contact_value = row["contact_value"]
+
+                    if (
+                        row["channel"] == "facebook"
+                        and contact_value
+                    ):
+                        st.link_button(
+                            "Open Facebook",
+                            contact_value,
+                            width="stretch",
+                        )
+
+                    else:
+                        st.code(contact_value or "")
+
+                with c3:
+                    st.write("Status")
+                    st.code(row["send_status"])
+
+                st.text_area(
+                    "Message",
+                    value=row["message_text"] or "",
+                    height=220,
+                    key=f"msg_{row['id']}",
+                )
+
+                if st.button(
+                    f"Mark Sent #{row['id']}",
+                    key=f"sent_{row['id']}",
+                    width="stretch",
+                ):
+                    execute_sql("""
+                        UPDATE core.rfq_targets
+                        SET send_status = 'sent',
+                            sent_at = NOW()
+                        WHERE id = :id
+                    """, {
+                        "id": int(row["id"])
+                    })
+
+                    st.success("Updated")
+                    st.rerun()
+
+with tab_stats:
+    st.subheader("Database Stats")
+
+    counts = query_df("""
+        SELECT 'raw' AS layer, COUNT(*) FROM raw.vendor_search_results
+        UNION ALL
+        SELECT 'staging', COUNT(*) FROM staging.vendor_candidates
+        UNION ALL
+        SELECT 'core', COUNT(*) FROM core.vendors
+    """)
+
+    st.dataframe(counts, width="stretch")
+
+    st.subheader("Raw by product group")
+
+    by_group = query_df("""
+        SELECT product_group, COUNT(*)
+        FROM raw.vendor_search_results
+        GROUP BY product_group
+        ORDER BY product_group
+    """)
+
+    st.dataframe(by_group, width="stretch")
+
+    st.subheader("Core vendors by category")
+
+    core_by_category = query_df("""
+        SELECT category, COUNT(*)
+        FROM core.vendors
+        GROUP BY category
+        ORDER BY category
+    """)
+
+    st.dataframe(core_by_category, width="stretch")
+
+with tab_image:
+
+    st.subheader("Image-based Sourcing")
+
+    # =========================
+    # SESSION STATE
+    # =========================
+
+    if "image_request_id" not in st.session_state:
+        st.session_state.image_request_id = None
+
+    if "saved_image_path" not in st.session_state:
+        st.session_state.saved_image_path = None
+
+    # =========================
+    # UPLOAD IMAGE
+    # =========================
+
+    uploaded_file = st.file_uploader(
+        "Upload product image",
+        type=["jpg", "jpeg", "png", "webp"]
+    )
+
+    if uploaded_file:
+
+        if st.button("Save Image"):
+
+            from pathlib import Path
+            from datetime import datetime
+
+            upload_dir = Path("data/image_requests")
+            upload_dir.mkdir(parents=True, exist_ok=True)
+
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            save_path = upload_dir / f"{timestamp}_{uploaded_file.name}"
+
+            with open(save_path, "wb") as f:
+                f.write(uploaded_file.getbuffer())
+
+            with engine.begin() as conn:
+                result = conn.execute(
+                    text("""
+                        INSERT INTO raw.image_requests
+                            (
+                                file_path,
+                                original_filename
+                            )
+                        VALUES
+                            (
+                                :file_path,
+                                :original_filename
+                            )
+                        RETURNING id
+                    """),
+                    {
+                        "file_path": str(save_path),
+                        "original_filename": uploaded_file.name,
+                    }
+                )
+
+                image_request_id = result.scalar()
+
+            st.session_state.image_request_id = image_request_id
+            st.session_state.saved_image_path = str(save_path)
+
+            st.success(f"Saved image_request_id = {image_request_id}")
+
+    # =========================
+    # CURRENT IMAGE
+    # =========================
+
+    if st.session_state.image_request_id:
+
+        st.divider()
+
+        st.success(
+            f"Current image_request_id = {st.session_state.image_request_id}"
+        )
+
+        st.image(
+            st.session_state.saved_image_path,
+            width=400,
+        )
+
+        # =========================
+        # ANALYZE IMAGE
+        # =========================
+
+        if st.button("Analyze Image"):
+
+            item_name_guess = "ghế hồ bơi có nệm"
+            category_guess = "Outdoor furniture"
+
+            keywords = [
+                "pool furniture",
+                "outdoor cushion",
+                "resort seating",
+                "pool bench",
+            ]
+
+            description_generated = f"""
+Cần tìm nhà cung cấp sản phẩm tương tự hình ảnh đính kèm.
+
+Tên hàng dự kiến:
+{item_name_guess}
+
+Nhóm hàng:
+{category_guess}
+
+Keywords:
+{", ".join(keywords)}
+
+Yêu cầu vendor báo giá:
+- hình ảnh sản phẩm
+- kích thước
+- vật liệu
+- màu sắc
+- đơn giá
+- MOQ
+- thời gian giao hàng
+""".strip()
+
+            try:
+                with engine.begin() as conn:
+                    result = conn.execute(
+                        text("""
+                            INSERT INTO core.image_item_candidates
+                                (
+                                    image_request_id,
+                                    item_name_guess,
+                                    category_guess,
+                                    keywords,
+                                    description_generated,
+                                    confidence
+                                )
+                            VALUES
+                                (
+                                    :image_request_id,
+                                    :item_name_guess,
+                                    :category_guess,
+                                    :keywords,
+                                    :description_generated,
+                                    :confidence
+                                )
+                            RETURNING id
+                        """),
+                        {
+                            "image_request_id": st.session_state.image_request_id,
+                            "item_name_guess": item_name_guess,
+                            "category_guess": category_guess,
+                            "keywords": keywords,
+                            "description_generated": description_generated,
+                            "confidence": 0.7,
+                        }
+                    )
+
+                    candidate_id = result.scalar()
+
+                st.success(f"Created candidate_id = {candidate_id}")
+
+                st.subheader("Generated Procurement Description")
+
+                st.text_area(
+                    "RFQ Draft",
+                    value=description_generated,
+                    height=300,
+                )
+
+                # =========================
+                # MATCH VENDORS
+                # =========================
+
+                st.subheader("Matched Vendors")
+
+                matched_vendors = pd.DataFrame()
+
+                for kw in keywords:
+
+                    df = query_df("""
+                        SELECT
+                            v.id,
+                            v.name,
+                            v.phone,
+                            vp.product_name
+                        FROM core.vendor_products vp
+
+                        JOIN core.vendors v
+                          ON v.id = vp.vendor_id
+
+                        WHERE LOWER(vp.product_name) LIKE :kw
+
+                        LIMIT 20
+                    """, {
+                        "kw": f"%{kw.lower()}%"
+                    })
+
+                    matched_vendors = pd.concat(
+                        [matched_vendors, df],
+                        ignore_index=True,
+                    )
+
+                if not matched_vendors.empty:
+                    matched_vendors = matched_vendors.drop_duplicates()
+
+                if matched_vendors.empty:
+                    st.warning("No matched vendors found.")
+                else:
+                    st.success(f"Found {len(matched_vendors)} vendors")
+                    st.dataframe(matched_vendors, width="stretch")
+
+            except Exception as e:
+                st.error("Analyze failed")
+                st.exception(e)
+
+
+            st.divider()
+            st.subheader("Uploaded Image Requests")
+
+            image_requests_df = query_df("""
+                SELECT
+                    id,
+                    file_path,
+                    original_filename,
+                    uploaded_at
+                FROM raw.image_requests
+                ORDER BY id DESC
+                LIMIT 100
+            """)
+
+            st.dataframe(image_requests_df, width="stretch")
+
+            with st.form("manual_image_analysis"):
+
+                item_name_guess = st.text_input("Tên hàng dự kiến")
+                category_guess = st.text_input("Nhóm hàng")
+                keywords_raw = st.text_area(
+                    "Keywords, mỗi dòng một keyword",
+                    "pool furniture\noutdoor cushion\nresort seating"
+                )
+
+                submitted = st.form_submit_button("Save analysis")
+
+                if submitted:
+                    keywords = [
+                        x.strip()
+                        for x in keywords_raw.splitlines()
+                        if x.strip()
+                    ]
+
+                    description_generated = f"""
+            Cần tìm nhà cung cấp sản phẩm tương tự hình ảnh đính kèm.
+
+            Tên hàng dự kiến:
+            {item_name_guess}
+
+            Nhóm hàng:
+            {category_guess}
+
+            Keywords:
+            {", ".join(keywords)}
+
+            Yêu cầu vendor báo giá:
+            - hình ảnh sản phẩm
+            - kích thước
+            - vật liệu
+            - màu sắc
+            - đơn giá
+            - MOQ
+            - thời gian giao hàng
+            """.strip()
+
+                    with engine.begin() as conn:
+                        result = conn.execute(
+                            text("""
+                                INSERT INTO core.image_item_candidates
+                                    (
+                                        image_request_id,
+                                        item_name_guess,
+                                        category_guess,
+                                        keywords,
+                                        description_generated,
+                                        confidence
+                                    )
+                                VALUES
+                                    (
+                                        :image_request_id,
+                                        :item_name_guess,
+                                        :category_guess,
+                                        :keywords,
+                                        :description_generated,
+                                        :confidence
+                                    )
+                                RETURNING id
+                            """),
+                            {
+                                "image_request_id": int(selected_image_request_id),
+                                "item_name_guess": item_name_guess,
+                                "category_guess": category_guess,
+                                "keywords": keywords,
+                                "description_generated": description_generated,
+                                "confidence": 0.8,
+                            }
+                        )
+
+                        candidate_id = result.scalar()
+
+                    st.success(f"Saved candidate_id = {candidate_id}")
+                    st.text_area("RFQ Draft", description_generated, height=250)
+
+```
+
+
+### FILE: audit_project.py
+
+```python
+from pathlib import Path
+
+ROOT = Path(".").resolve()
+OUT = ROOT / "project_audit.txt"
+
+EXCLUDE_DIRS = {
+    "venv", "__pycache__", ".git", ".pytest_cache",
+    "node_modules", ".mypy_cache", ".ruff_cache"
+}
+
+INCLUDE_EXT = {".py"}
+
+def should_skip(path: Path):
+    return any(part in EXCLUDE_DIRS for part in path.parts)
+
+def tree_lines(root: Path):
+    lines = []
+    for path in sorted(root.rglob("*")):
+        if should_skip(path):
+            continue
+        rel = path.relative_to(root)
+        depth = len(rel.parts) - 1
+        prefix = "    " * depth + ("├── " if depth >= 0 else "")
+        if path.is_dir():
+            lines.append(f"{prefix}{path.name}/")
+        else:
+            lines.append(f"{prefix}{path.name}")
+    return lines
+
+def main():
+    with OUT.open("w", encoding="utf-8") as f:
+        f.write("# PROJECT AUDIT\n\n")
+        f.write(f"ROOT: {ROOT}\n\n")
+
+        f.write("## TREE\n\n")
+        f.write("```text\n")
+        f.write(".\n")
+        for line in tree_lines(ROOT):
+            f.write(line + "\n")
+        f.write("```\n\n")
+
+        f.write("## PYTHON FILE CONTENTS\n\n")
+
+        py_files = [
+            p for p in sorted(ROOT.rglob("*.py"))
+            if not should_skip(p)
+        ]
+
+        for p in py_files:
+            rel = p.relative_to(ROOT)
+            f.write(f"\n\n### FILE: {rel}\n\n")
+            f.write("```python\n")
+            try:
+                f.write(p.read_text(encoding="utf-8"))
+            except UnicodeDecodeError:
+                f.write(p.read_text(encoding="latin-1"))
+            f.write("\n```\n")
+
+    print(f"Saved audit to: {OUT}")
+    print(f"Python files included: {len(py_files)}")
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: core/db.py
+
+```python
+import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise RuntimeError("Missing DATABASE_URL in .env")
+
+engine = create_engine(
+    DATABASE_URL,
+    echo=False,
+    pool_pre_ping=True,
+)
+
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    autocommit=False,
+)
+
+Base = declarative_base()
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        return db
+    except Exception:
+        db.close()
+        raise
+
+```
+
+
+### FILE: core/dedupe.py
+
+```python
+
+```
+
+
+### FILE: core/domain_rules.py
+
+```python
+SUPPLIER_DOMAIN_PATTERNS = [
+    "equipment",
+    "furniture",
+    "industrial",
+    "supply",
+    "supplier",
+    "horeca",
+    "inox",
+    "kitchen",
+    "machine",
+    "factory",
+    "manufactur",
+    "fnb",
+    "catering",
+    "coffee-machine",
+    "procaffe",
+]
+
+BUYER_DOMAIN_PATTERNS = [
+    "wedding",
+    "palace",
+    "hotel",
+    "resort",
+    "restaurant",
+    "coffee-shop",
+    "cafe",
+    "school",
+    "edu",
+    "english",
+    "ielts",
+    "training",
+    "villa",
+]
+
+SUPPLIER_NAME_PATTERNS = [
+    "thiết bị",
+    "dụng cụ",
+    "equipment",
+    "furniture",
+    "industrial",
+    "inox",
+    "máy",
+    "factory",
+    "manufacturer",
+    "supplier",
+    "catering",
+]
+
+BUYER_NAME_PATTERNS = [
+    "wedding",
+    "palace",
+    "hotel",
+    "resort",
+    "english center",
+    "ielts",
+    "school",
+    "restaurant",
+    "bbq",
+    "buffet",
+    "coffee",
+]
+
+
+OVERRIDE_SUPPLIER_PATTERNS = [
+    "dungcu",
+    "dung-cu",
+    "dungcung",
+    "thietbi",
+    "thiet-bi",
+    "tooling",
+    "equipment",
+    "inox",
+    "kitchen-equipment",
+    "thegioidungcu",
+    "dungcutiecbuffet",
+    "thietbidungcubuffet",
+]
+
+```
+
+
+### FILE: core/intelligence_rules.py
+
+```python
+from core.normalizer import normalize_text
+
+
+SUPPLIER_PATTERNS = [
+    "thiết bị", "dụng cụ", "equipment", "supply", "supplies",
+    "phân phối", "nhà phân phối", "distributor",
+    "xưởng", "factory", "manufacturer",
+    "showroom", "tổng kho", "kho",
+    "công ty", "tnhh", "jsc", "joint stock",
+    "sản xuất", "inox", "industrial", "công nghiệp",
+]
+
+BUYER_PATTERNS = [
+    "restaurant", "nhà hàng", "bbq", "buffet chay",
+    "yakiniku", "hotpot", "lẩu", "sushi",
+    "coffee", "cafe", "bar",
+    "hotel", "khách sạn", "resort", "villa",
+    "wedding", "palace", "tiệc cưới",
+    "swimming pool", "bể bơi", "hồ bơi",
+]
+
+OVERRIDE_KEEP_PATTERNS = [
+    "thiết bị buffet",
+    "dụng cụ buffet",
+    "nồi hâm buffet",
+    "khay hâm buffet",
+    "thiết bị bể bơi",
+    "thiết bị hồ bơi",
+    "dụng cụ pha chế",
+    "barista supplies",
+    "glass co",
+    "chai lọ thủy tinh",
+    "ly thủy tinh",
+    "xưởng in ly",
+    "thiết bị bếp",
+    "bếp công nghiệp",
+    "hóa chất",
+    "nội thất",
+]
+
+OVERRIDE_REJECT_PATTERNS = [
+    "buffet chay",
+    "bbq buffet",
+    "nhà hàng",
+    "seafood restaurant",
+    "wedding and convention",
+    "trung tâm hội nghị",
+    "khách sạn",
+    "hotel",
+    "resort",
+]
+
+
+def has_any(text, patterns):
+    text = normalize_text(text) or ""
+    return any((normalize_text(p) or "") in text for p in patterns)
+
+
+def classify_business_entity(name=None, category=None, address=None, website=None, phone=None):
+    text = " ".join([
+        normalize_text(name) or "",
+        normalize_text(category) or "",
+        normalize_text(address) or "",
+        normalize_text(website) or "",
+    ])
+
+    supplier_signal = has_any(text, SUPPLIER_PATTERNS)
+    buyer_signal = has_any(text, BUYER_PATTERNS)
+    override_keep = has_any(text, OVERRIDE_KEEP_PATTERNS)
+    override_reject = has_any(text, OVERRIDE_REJECT_PATTERNS)
+
+    supplier_probability = 0.0
+    buyer_probability = 0.0
+    quality_score = 0.0
+    vendor_type = "unknown"
+    reject_reason = None
+
+    if phone:
+        quality_score += 20
+    if address:
+        quality_score += 10
+    if website:
+        quality_score += 15
+
+    if supplier_signal:
+        supplier_probability += 0.45
+        quality_score += 25
+
+    if override_keep:
+        supplier_probability += 0.40
+        quality_score += 35
+        buyer_probability = max(0, buyer_probability - 0.30)
+
+    if buyer_signal:
+        buyer_probability += 0.55
+        quality_score -= 30
+
+    if override_reject and not override_keep:
+        buyer_probability += 0.35
+        quality_score -= 30
+
+    quality_score = max(0, min(100, quality_score))
+    supplier_probability = max(0, min(1, supplier_probability))
+    buyer_probability = max(0, min(1, buyer_probability))
+
+    if buyer_probability >= 0.70 and supplier_probability < 0.55:
+        vendor_type = "buyer_entity"
+        reject_reason = "buyer_entity"
+    elif supplier_probability >= 0.55:
+        vendor_type = "supplier"
+    elif phone and address:
+        vendor_type = "possible_supplier"
+    else:
+        vendor_type = "unknown"
+
+    return {
+        "vendor_type": vendor_type,
+        "quality_score": quality_score,
+        "supplier_probability": supplier_probability,
+        "buyer_probability": buyer_probability,
+        "reject_reason": reject_reason,
+        "supplier_signal": supplier_signal,
+        "buyer_signal": buyer_signal,
+        "override_keep": override_keep,
+        "override_reject": override_reject,
+    }
+
+```
+
+
+### FILE: core/models.py
+
+```python
+from datetime import datetime
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    Text,
+    DateTime,
+    Float,
+    ForeignKey,
+    UniqueConstraint,
+    Index,
+    JSON,
+    Boolean,
+)
+
+from sqlalchemy.orm import relationship
+
+from core.db import Base
+
+
+class RawVendorSearchResult(Base):
+    __tablename__ = "vendor_search_results"
+    __table_args__ = (
+        UniqueConstraint(
+            "source",
+            "keyword",
+            "raw_name",
+            "raw_address",
+            name="uq_raw_vendor_result"
+        ),
+        {"schema": "raw"},
+    )
+
+    id = Column(Integer, primary_key=True)
+
+    keyword = Column(String(255), nullable=False)
+    product_group = Column(String(100), nullable=True)
+
+    source = Column(String(100), nullable=False)  # google_maps, google_search, facebook
+
+    raw_name = Column(String(500), nullable=True)
+    raw_address = Column(Text, nullable=True)
+    raw_phone = Column(String(100), nullable=True)
+    raw_website = Column(Text, nullable=True)
+    raw_category = Column(String(255), nullable=True)
+
+    rating = Column(Float, nullable=True)
+    review_count = Column(Integer, nullable=True)
+    detail_scraped = Column(Boolean, default=False)
+    opening_hours = Column(Text, nullable=True)
+    plus_code = Column(Text, nullable=True)
+    facebook_url = Column(Text, nullable=True)
+    instagram_url = Column(Text, nullable=True)
+    email = Column(Text, nullable=True)
+    enriched_at = Column(DateTime, nullable=True)
+
+    raw_json = Column(JSON, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class VendorCandidate(Base):
+    __tablename__ = "vendor_candidates"
+    __table_args__ = (
+        UniqueConstraint(
+            "normalized_name",
+            "phone",
+            "address",
+            name="uq_vendor_candidate_identity"
+        ),
+        Index("ix_vendor_candidates_normalized_name", "normalized_name"),
+        {"schema": "staging"},
+    )
+
+    id = Column(Integer, primary_key=True)
+
+    raw_id = Column(
+        Integer,
+        ForeignKey("raw.vendor_search_results.id"),
+        nullable=True
+    )
+
+    name = Column(String(500), nullable=False)
+    normalized_name = Column(String(500), nullable=False)
+
+    phone = Column(String(100), nullable=True)
+    address = Column(Text, nullable=True)
+    website = Column(Text, nullable=True)
+
+    product_keyword = Column(String(255), nullable=True)
+    product_group = Column(String(100), nullable=True)
+
+    source = Column(String(100), nullable=True)
+    confidence_score = Column(Float, default=0)
+
+    entity_type = Column(String(50), nullable=True)
+    quality_score = Column(Float, default=0)
+    supplier_probability = Column(Float, default=0)
+    buyer_probability = Column(Float, default=0)
+    reject_reason = Column(Text, nullable=True)
+    review_priority = Column(Integer, default=0)
+    has_phone = Column(Boolean, default=False)
+    has_website = Column(Boolean, default=False)
+    is_generic_name = Column(Boolean, default=False)
+
+    status = Column(String(50), default="new")  # new, reviewed, promoted, rejected
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+    raw_result = relationship("RawVendorSearchResult")
+
+
+class Vendor(Base):
+    __tablename__ = "vendors"
+    __table_args__ = (
+        UniqueConstraint("normalized_name", "phone", name="uq_vendor_core_identity"),
+        Index("ix_vendors_normalized_name", "normalized_name"),
+        {"schema": "core"},
+    )
+
+    id = Column(Integer, primary_key=True)
+
+    name = Column(String(500), nullable=False)
+    normalized_name = Column(String(500), nullable=False)
+
+    phone = Column(String(100), nullable=True)
+    address = Column(Text, nullable=True)
+    website = Column(Text, nullable=True)
+
+    category = Column(String(100), nullable=True)  # beer, liquor, tobacco, cigar
+    tax_code = Column(String(100), nullable=True)
+
+    email = Column(Text, nullable=True)
+    facebook_url = Column(Text, nullable=True)
+    zalo_phone = Column(Text, nullable=True)
+    whatsapp_phone = Column(Text, nullable=True)
+    telegram_url = Column(Text, nullable=True)
+    last_enriched_at = Column(DateTime, nullable=True)
+
+    preferred_supplier = Column(Boolean, default=False)
+    blacklist = Column(Boolean, default=False)
+    notes = Column(Text, nullable=True)
+    last_contacted_at = Column(DateTime, nullable=True)
+    response_score = Column(Integer, default=0)
+
+    vendor_type = Column(String(50), nullable=True)
+    quality_score = Column(Float, default=0)
+    supplier_probability = Column(Float, default=0)
+    buyer_probability = Column(Float, default=0)
+    reject_reason = Column(Text, nullable=True)
+    is_verified = Column(Boolean, default=False)
+
+    status = Column(String(50), default="active")  # active, inactive, blacklist
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+
+class CrawlJob(Base):
+    __tablename__ = "crawl_jobs"
+    __table_args__ = {"schema": "core"}
+
+    id = Column(Integer, primary_key=True)
+
+    name = Column(String(255), nullable=False)
+    seed_file = Column(Text, nullable=True)
+
+    status = Column(String(50), default="pending")  # pending, running, done, failed
+    total_items = Column(Integer, default=0)
+    completed_items = Column(Integer, default=0)
+    failed_items = Column(Integer, default=0)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    started_at = Column(DateTime, nullable=True)
+    finished_at = Column(DateTime, nullable=True)
+
+
+class CrawlJobItem(Base):
+    __tablename__ = "crawl_job_items"
+    __table_args__ = (
+        UniqueConstraint(
+            "job_id",
+            "keyword",
+            name="uq_crawl_job_item"
+        ),
+        {"schema": "core"},
+    )
+
+    id = Column(Integer, primary_key=True)
+
+    job_id = Column(
+        Integer,
+        ForeignKey("core.crawl_jobs.id"),
+        nullable=False
+    )
+
+    product_group = Column(String(100), nullable=False)
+    keyword = Column(String(255), nullable=False)
+
+    status = Column(String(50), default="pending")  # pending, running, done, failed
+    error = Column(Text, nullable=True)
+
+    result_count = Column(Integer, default=0)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    started_at = Column(DateTime, nullable=True)
+    finished_at = Column(DateTime, nullable=True)
+
+    job = relationship("CrawlJob")
+
+```
+
+
+### FILE: core/normalizer.py
+
+```python
+import re
+import unicodedata
+from difflib import SequenceMatcher
+
+
+GENERIC_NAMES = {
+    "bia",
+    "beer",
+    "liquor",
+    "cigar",
+    "rượu",
+    "thuốc lá",
+}
+
+
+GOOD_NAME_TERMS = [
+    "thiết bị", "dụng cụ", "inox", "bếp", "kitchen", "buffet", "hotel", "restaurant",
+    "nhà hàng", "khách sạn", "bia", "beer", "rượu", "liquor", "wine",
+    "distributor", "supplier", "wholesaler", "nhà phân phối", "đại lý",
+]
+
+
+BAD_NAME_TERMS = [
+    "karaoke",
+    "pickleball",
+    "xe máy",
+    "asphalt",
+    "sơn",
+    "tạp hóa",
+    "hàu",
+    "sữa chua",
+    "bạt nhựa",
+    "spa",
+    "gym",
+    "trà sữa",
+    "sonasea",
+]
+
+
+GOOD_CATEGORY_TERMS = [
+    "thiết bị", "dụng cụ", "nội thất", "kitchen", "restaurant supply", "hotel supply",
+    "distributor", "wholesaler", "store", "supplier", "hóa chất", "chemical", "phụ kiện",
+    "beer", "bia", "liquor", "wine",
+]
+
+
+BAD_CATEGORY_TERMS = [
+    "restaurant", "cafe", "coffee shop", "quán ăn", "nhà hàng",
+    "gym", "spa", "karaoke", "massage", "xe máy", "hotel", "resort",
+]
+
+
+def normalize_text(value):
+    if not value:
+        return None
+
+    value = str(value).strip().lower()
+    value = unicodedata.normalize("NFC", value)
+    value = re.sub(r"\s+", " ", value)
+
+    return value
+
+
+def normalize_phone(value):
+    if not value:
+        return None
+
+    digits = re.sub(r"\D+", "", str(value))
+
+    if digits.startswith("84") and len(digits) >= 10:
+        digits = "0" + digits[2:]
+
+    return digits or None
+
+
+def normalize_vendor_name(value):
+    value = normalize_text(value)
+
+    if not value:
+        return None
+
+    noise_words = [
+        "công ty tnhh",
+        "công ty cổ phần",
+        "cty tnhh",
+        "ctcp",
+        "cửa hàng",
+    ]
+
+    for word in noise_words:
+        value = value.replace(word, "")
+
+    value = re.sub(r"\s+", " ", value).strip()
+
+    return value or None
+
+
+def is_generic_vendor_name(value):
+    if not value:
+        return True
+
+    value = normalize_text(value)
+
+    if value in GENERIC_NAMES:
+        return True
+
+    if len(value) <= 3:
+        return True
+
+    return False
+
+
+def similarity(a, b):
+    if not a or not b:
+        return 0
+
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def contains_terms(text, terms):
+    text = normalize_text(text) or ""
+
+    for term in terms:
+        if term in text:
+            return True
+
+    return False
+
+
+def relevance_score(
+    raw_name=None,
+    raw_category=None,
+    keyword=None,
+):
+    score = 0
+
+    raw_name = normalize_text(raw_name) or ""
+    raw_category = normalize_text(raw_category) or ""
+    keyword = normalize_text(keyword) or ""
+
+    # GOOD NAME TERMS
+    for term in GOOD_NAME_TERMS:
+        if term in raw_name:
+            score += 15
+
+    # BAD NAME TERMS
+    for term in BAD_NAME_TERMS:
+        if term in raw_name:
+            score -= 40
+
+    # GOOD CATEGORY TERMS
+    for term in GOOD_CATEGORY_TERMS:
+        if term in raw_category:
+            score += 20
+
+    # BAD CATEGORY TERMS
+    for term in BAD_CATEGORY_TERMS:
+        if term in raw_category:
+            score -= 50
+
+    # keyword overlap
+    keyword_tokens = set(keyword.split())
+    name_tokens = set(raw_name.split())
+
+    overlap = keyword_tokens.intersection(name_tokens)
+
+    score += len(overlap) * 5
+
+    return score
+
+
+def score_vendor(
+    raw_name=None,
+    raw_phone=None,
+    raw_address=None,
+    raw_website=None,
+    raw_category=None,
+    keyword=None,
+):
+    score = 0
+
+    if raw_name:
+        score += 20
+
+    if raw_phone:
+        score += 20
+
+    if raw_address:
+        score += 10
+
+    if raw_website:
+        score += 10
+
+    score += relevance_score(
+        raw_name=raw_name,
+        raw_category=raw_category,
+        keyword=keyword,
+    )
+
+    return max(0, min(score, 100))
+
+```
+
+
+### FILE: crawlers/google_maps_crawler.py
+
+```python
+import time
+from urllib.parse import quote_plus, unquote
+
+from playwright.sync_api import sync_playwright
+
+
+def safe_text(locator):
+    try:
+        if locator.count() > 0:
+            return locator.first.inner_text(timeout=1500).strip()
+    except Exception:
+        return None
+    return None
+
+
+def name_from_maps_url(url: str):
+    try:
+        marker = "/place/"
+        if marker not in url:
+            return None
+        part = url.split(marker, 1)[1].split("/data=", 1)[0]
+        return unquote(part).replace("+", " ").strip()
+    except Exception:
+        return None
+
+
+def crawl_google_maps(keyword: str, product_group: str = None, max_results: int = 10, headless: bool = False):
+    results = []
+    url = f"https://www.google.com/maps/search/{quote_plus(keyword)}"
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=headless)
+        page = browser.new_page(viewport={"width": 1366, "height": 768})
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        time.sleep(5)
+
+        try:
+            feed = page.locator('div[role="feed"]').first
+            for _ in range(5):
+                feed.evaluate("(el) => el.scrollTop = el.scrollHeight")
+                time.sleep(2)
+        except Exception:
+            pass
+
+        cards = page.locator('a[href*="/maps/place/"]')
+        count = min(cards.count(), max_results)
+        seen_links = set()
+
+        for i in range(count):
+            try:
+                card = cards.nth(i)
+                link = card.get_attribute("href")
+
+                if not link or link in seen_links:
+                    continue
+
+                seen_links.add(link)
+                card.click(timeout=5000)
+                time.sleep(3)
+
+                name = name_from_maps_url(link)
+                h1_name = safe_text(page.locator("h1"))
+
+                if not name and h1_name and h1_name.lower() != "results":
+                    name = h1_name
+
+                category = safe_text(page.locator('button[jsaction*="category"]'))
+
+                address = safe_text(
+                    page.locator('button[data-item-id="address"] div.fontBodyMedium')
+                )
+
+                phone = safe_text(
+                    page.locator('button[data-item-id^="phone"] div.fontBodyMedium')
+                )
+
+                website = None
+                try:
+                    website_btn = page.locator('a[data-item-id="authority"]').first
+                    if website_btn.count() > 0:
+                        website = website_btn.get_attribute("href")
+                except Exception:
+                    pass
+
+                rating_text = safe_text(page.locator('div.F7nice span[aria-hidden="true"]'))
+                rating = None
+                try:
+                    if rating_text:
+                        rating = float(rating_text.replace(",", "."))
+                except Exception:
+                    rating = None
+
+                row = {
+                    "keyword": keyword,
+                    "product_group": product_group,
+                    "source": "google_maps",
+                    "raw_name": name,
+                    "raw_address": address,
+                    "raw_phone": phone,
+                    "raw_website": website,
+                    "raw_category": category,
+                    "rating": rating,
+                    "url": link,
+                }
+
+                results.append(row)
+                print(f"[{len(results)}] {name} | {phone} | {address}")
+
+            except Exception as e:
+                print("Skip card:", e)
+
+        browser.close()
+
+    return results
+
+
+if __name__ == "__main__":
+    rows = crawl_google_maps(
+        keyword="Heineken beer supplier Hải Phòng",
+        product_group="beer",
+        max_results=5,
+        headless=False,
+    )
+
+    print("\nRESULTS:")
+    for row in rows:
+        print(row)
+
+```
+
+
+### FILE: scripts/001_gen_keywords_from_excel.py
+
+```python
+import pandas as pd
+import os
+
+def generate_keywords():
+    excel_path = "data/task/Ut 6-14 Chưa Mua, Đã Có List Hàng v1.xlsx"
+    if not os.path.exists(excel_path):
+        print(f"File not found: {excel_path}")
+        return
+
+    df_list = pd.read_excel(excel_path, sheet_name="Danh sách")
+    categories = df_list["Sheet"].dropna().unique().tolist()
+    
+    keywords = set()
+    for cat in categories:
+        clean_cat = cat.replace("_", " ").strip()
+        if clean_cat:
+            keywords.add(clean_cat)
+            keywords.add(f"Cung cấp {clean_cat}")
+
+    industry_keywords = [
+        "Thiết bị bếp công nghiệp",
+        "Dụng cụ nhà hàng khách sạn",
+        "Horeca supplies",
+        "Thiết bị buffet",
+        "Dụng cụ pha chế",
+        "Hóa chất vệ sinh công nghiệp",
+        "Xe đẩy khách sạn",
+        "Nội thất bể bơi",
+        "Amenities khách sạn"
+    ]
+    keywords.update(industry_keywords)
+
+    output_path = "data/seeds/horeca_keywords.txt"
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    
+    with open(output_path, "w", encoding="utf-8") as f:
+        for kw in sorted(list(keywords)):
+            f.write(f"{kw}\n")
+    
+    print(f"Generated {len(keywords)} keywords to {output_path}")
+
+if __name__ == "__main__":
+    generate_keywords()
+
+```
+
+
+### FILE: scripts/001_generate_seed_keywords.py
+
+```python
+import csv
+
+
+OUTPUT_FILE = "data/seed_products_generated.csv"
+
+
+BRANDS = {
+    "beer": [
+        "Heineken",
+        "Tiger",
+        "Tsingtao",
+        "Chang beer",
+        "Corona beer",
+        "Peroni",
+        "Hạ Long beer",
+    ],
+    "liquor": [
+        "rượu ba kích",
+        "rượu men lá",
+        "rượu sâm ngọc linh",
+        "rượu mầm",
+    ],
+    "tobacco": [
+        "Marlboro",
+        "555 cigarette",
+        "Dunhill",
+        "Kent cigarette",
+    ],
+    "cigar": [
+        "Cohiba",
+        "Montecristo",
+        "Romeo y Julieta",
+        "Partagas",
+        "Trinidad",
+        "Bolivar",
+    ],
+}
+
+
+CITIES = [
+    "Vân Đồn",
+    "Quảng Ninh",
+    "Hạ Long",
+    "Hải Phòng",
+    "Hà Nội",
+    "TP HCM",
+]
+
+
+INTENTS = [
+    "đại lý",
+    "nhà phân phối",
+    "wholesaler",
+    "supplier",
+]
+
+
+def build_keywords():
+    rows = []
+
+    for product_group, brands in BRANDS.items():
+        for brand in brands:
+            for city in CITIES:
+                for intent in INTENTS:
+                    rows.append({
+                        "product_group": product_group,
+                        "keyword": f"{intent} {brand} {city}",
+                    })
+
+    return rows
+
+
+def main():
+    rows = build_keywords()
+
+    with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["product_group", "keyword"])
+        writer.writeheader()
+        writer.writerows(rows)
+
+    print(f"Generated: {OUTPUT_FILE}")
+    print(f"Keywords: {len(rows)}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/001_register_image_request.py
+
+```python
+import sys
+from pathlib import Path
+import shutil
+import psycopg2
+from datetime import datetime
+
+DB_NAME = "vendor_crawler"
+DB_USER = "c"
+DB_HOST = "/var/run/postgresql"
+DB_PORT = 5432
+
+IMAGE_DIR = Path("data/image_requests")
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python scripts/001_register_image_request.py <image_path> [note]")
+        sys.exit(1)
+
+    src = Path(sys.argv[1])
+    note = sys.argv[2] if len(sys.argv) >= 3 else None
+
+    if not src.exists():
+        raise FileNotFoundError(src)
+
+    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    dst = IMAGE_DIR / f"{timestamp}_{src.name}"
+    shutil.copy2(src, dst)
+
+    print("DB:", DB_NAME)
+
+    conn = psycopg2.connect(
+        dbname=DB_NAME,
+        user=DB_USER,
+        host=DB_HOST,
+        port=DB_PORT,
+    )
+
+    with conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO raw.image_requests
+                    (file_path, original_filename, note)
+                VALUES
+                    (%s, %s, %s)
+                RETURNING id;
+                """,
+                (str(dst), src.name, note),
+            )
+            image_request_id = cur.fetchone()[0]
+
+    conn.close()
+
+    print(f"Saved image request ID: {image_request_id}")
+    print(f"File: {dst}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/001_seed_products.py
+
+```python
+
+```
+
+
+### FILE: scripts/002_analyze_image_request.py
+
+```python
+import sys
+import psycopg2
+
+DB_NAME = "vendor_crawler"
+DB_USER = "c"
+DB_HOST = "/var/run/postgresql"
+DB_PORT = 5432
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python scripts/002_analyze_image_request.py <image_request_id>")
+        sys.exit(1)
+
+    image_request_id = int(sys.argv[1])
+
+    conn = psycopg2.connect(
+        dbname=DB_NAME,
+        user=DB_USER,
+        host=DB_HOST,
+        port=DB_PORT,
+    )
+
+    with conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT file_path, original_filename
+                FROM raw.image_requests
+                WHERE id = %s;
+                """,
+                (image_request_id,),
+            )
+            row = cur.fetchone()
+
+            if not row:
+                raise ValueError(f"Image request not found: {image_request_id}")
+
+            file_path, original_filename = row
+
+            print("Image:", file_path)
+            print("Filename:", original_filename)
+            print()
+
+            item_name_guess = input("Tên hàng đoán được: ").strip()
+            category_guess = input("Nhóm hàng/category: ").strip()
+            keywords_raw = input("Keywords, ngăn cách bằng dấu phẩy: ").strip()
+            confidence_raw = input("Confidence 0-1, bỏ trống = 0.6: ").strip()
+
+            keywords = [x.strip() for x in keywords_raw.split(",") if x.strip()]
+            confidence = float(confidence_raw) if confidence_raw else 0.6
+
+            description_generated = f"""
+Cần tìm nhà cung cấp sản phẩm tương tự hình ảnh đính kèm.
+
+Tên hàng dự kiến: {item_name_guess}
+Nhóm hàng: {category_guess}
+Từ khóa tìm kiếm: {", ".join(keywords)}
+
+Yêu cầu vendor báo giá sản phẩm tương đương hoặc gần giống, kèm:
+- hình ảnh sản phẩm
+- kích thước
+- vật liệu
+- màu sắc/hoàn thiện
+- đơn giá
+- MOQ nếu có
+- thời gian giao hàng
+- điều kiện bảo hành
+""".strip()
+
+            cur.execute(
+                """
+                INSERT INTO core.image_item_candidates
+                    (
+                        image_request_id,
+                        item_name_guess,
+                        category_guess,
+                        keywords,
+                        description_generated,
+                        confidence
+                    )
+                VALUES
+                    (%s, %s, %s, %s, %s, %s)
+                RETURNING id;
+                """,
+                (
+                    image_request_id,
+                    item_name_guess,
+                    category_guess,
+                    keywords,
+                    description_generated,
+                    confidence,
+                ),
+            )
+
+            candidate_id = cur.fetchone()[0]
+
+    conn.close()
+
+    print()
+    print(f"Saved candidate ID: {candidate_id}")
+    print()
+    print(description_generated)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/002_crawl_google_maps.py
+
+```python
+import argparse
+import csv
+import time
+
+from sqlalchemy.exc import IntegrityError
+
+from core.db import SessionLocal
+from core.models import RawVendorSearchResult
+from crawlers.google_maps_crawler import crawl_google_maps
+
+
+def insert_raw_rows(db, rows):
+    inserted = 0
+    skipped = 0
+
+    for row in rows:
+        obj = RawVendorSearchResult(
+            keyword=row.get("keyword"),
+            product_group=row.get("product_group"),
+            source=row.get("source", "google_maps"),
+            raw_name=row.get("raw_name"),
+            raw_address=row.get("raw_address"),
+            raw_phone=row.get("raw_phone"),
+            raw_website=row.get("raw_website"),
+            raw_category=row.get("raw_category"),
+            rating=row.get("rating"),
+            raw_json=row,
+        )
+
+        db.add(obj)
+
+        try:
+            db.commit()
+            inserted += 1
+        except IntegrityError:
+            db.rollback()
+            skipped += 1
+
+    return inserted, skipped
+
+
+def load_seed_rows(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", default="data/seed_products.csv")
+    parser.add_argument("--limit-keywords", type=int, default=1)
+    parser.add_argument("--max-results", type=int, default=5)
+    parser.add_argument("--headless", action="store_true")
+    args = parser.parse_args()
+
+    seed_rows = load_seed_rows(args.seed)
+
+    db = SessionLocal()
+
+    total_inserted = 0
+    total_skipped = 0
+
+    try:
+        for idx, seed in enumerate(seed_rows[:args.limit_keywords], start=1):
+            product_group = seed["product_group"]
+            keyword = seed["keyword"]
+
+            print(f"\n=== [{idx}] Crawling: {keyword} ({product_group}) ===")
+
+            rows = crawl_google_maps(
+                keyword=keyword,
+                product_group=product_group,
+                max_results=args.max_results,
+                headless=args.headless,
+            )
+
+            inserted, skipped = insert_raw_rows(db, rows)
+
+            total_inserted += inserted
+            total_skipped += skipped
+
+            print(f"Inserted: {inserted}, skipped duplicate: {skipped}")
+
+            time.sleep(2)
+
+    finally:
+        db.close()
+
+    print("\nDONE")
+    print(f"Total inserted: {total_inserted}")
+    print(f"Total skipped: {total_skipped}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/002b_crawl_google_search.py
+
+```python
+import argparse
+import csv
+import time
+from urllib.parse import quote_plus, urlparse
+
+from playwright.sync_api import sync_playwright
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+
+from core.db import engine
+
+
+def domain_from_url(url):
+    try:
+        return urlparse(url).netloc.replace("www.", "")
+    except Exception:
+        return None
+
+
+def load_seed_rows(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def crawl_google_search(keyword, product_group=None, max_results=10, headless=True):
+    results = []
+    url = f"https://www.google.com/search?q={quote_plus(keyword)}"
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=headless)
+        page = browser.new_page(
+            viewport={"width": 1366, "height": 768},
+            user_agent=(
+                "Mozilla/5.0 (X11; Linux x86_64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/134.0.0.0 Safari/537.36"
+            )
+        )
+
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        time.sleep(3)
+
+        links = page.locator("a")
+        seen = set()
+
+        for i in range(links.count()):
+            if len(results) >= max_results:
+                break
+
+            try:
+                a = links.nth(i)
+                href = a.get_attribute("href")
+                text = a.inner_text(timeout=1000).strip()
+
+                if not href or not text:
+                    continue
+
+                if not href.startswith("http"):
+                    continue
+
+                bad_domains = [
+                    "google.",
+                    "youtube.com",
+                    "facebook.com",
+                    "support.google",
+                    "accounts.google",
+                    "maps.google",
+                    "translate.google",
+                ]
+
+                domain = domain_from_url(href)
+
+                if not domain:
+                    continue
+
+                if any(bad in domain for bad in bad_domains):
+                    continue
+
+                if href in seen:
+                    continue
+
+                seen.add(href)
+
+                row = {
+                    "keyword": keyword,
+                    "product_group": product_group,
+                    "source": "google_search",
+                    "title": text[:500],
+                    "url": href,
+                    "domain": domain,
+                    "snippet": None,
+                    "raw_json": {
+                        "href": href,
+                        "text": text,
+                    },
+                }
+
+                results.append(row)
+
+                print(f"[{len(results)}] {text[:80]} | {domain}")
+
+            except Exception:
+                continue
+
+        browser.close()
+
+    return results
+
+
+def insert_rows(rows):
+    inserted = 0
+    skipped = 0
+
+    sql = text("""
+        INSERT INTO raw.google_search_results
+            (
+                keyword,
+                product_group,
+                source,
+                title,
+                url,
+                domain,
+                snippet,
+                raw_json
+            )
+        VALUES
+            (
+                :keyword,
+                :product_group,
+                :source,
+                :title,
+                :url,
+                :domain,
+                :snippet,
+                :raw_json
+            )
+        ON CONFLICT (keyword, url) DO NOTHING
+    """)
+
+    with engine.begin() as conn:
+        for row in rows:
+            result = conn.execute(sql, row)
+            if result.rowcount:
+                inserted += 1
+            else:
+                skipped += 1
+
+    return inserted, skipped
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", required=True)
+    parser.add_argument("--limit-keywords", type=int, default=5)
+    parser.add_argument("--max-results", type=int, default=10)
+    parser.add_argument("--headless", action="store_true")
+    args = parser.parse_args()
+
+    seed_rows = load_seed_rows(args.seed)
+
+    total_inserted = 0
+    total_skipped = 0
+
+    for idx, seed in enumerate(seed_rows[:args.limit_keywords], start=1):
+        product_group = seed["product_group"]
+        keyword = seed["keyword"]
+
+        print(f"\n=== [{idx}] Google Search: {keyword} ({product_group}) ===")
+
+        rows = crawl_google_search(
+            keyword=keyword,
+            product_group=product_group,
+            max_results=args.max_results,
+            headless=args.headless,
+        )
+
+        inserted, skipped = insert_rows(rows)
+
+        total_inserted += inserted
+        total_skipped += skipped
+
+        print(f"Inserted: {inserted}, skipped: {skipped}")
+        time.sleep(2)
+
+    print("\nDONE")
+    print(f"Total inserted: {total_inserted}")
+    print(f"Total skipped: {total_skipped}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/002c_crawl_duckduckgo_search.py
+
+```python
+import argparse
+import csv
+import time
+from urllib.parse import quote_plus, urlparse, parse_qs, unquote
+
+from playwright.sync_api import sync_playwright
+from sqlalchemy import text
+
+from core.db import engine
+
+
+def domain_from_url(url):
+    try:
+        return urlparse(url).netloc.replace("www.", "")
+    except Exception:
+        return None
+
+
+def unwrap_ddg_url(href):
+    if not href:
+        return None
+
+    if href.startswith("//duckduckgo.com/l/?"):
+        href = "https:" + href
+
+    if "duckduckgo.com/l/?" in href:
+        qs = parse_qs(urlparse(href).query)
+        if "uddg" in qs:
+            return unquote(qs["uddg"][0])
+
+    return href
+
+
+def load_seed_rows(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def crawl_ddg(keyword, product_group=None, max_results=10, headless=True):
+    results = []
+    url = f"https://duckduckgo.com/html/?q={quote_plus(keyword)}"
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=headless,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+        page = browser.new_page(
+            viewport={"width": 1366, "height": 768},
+            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+        )
+
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        time.sleep(3)
+
+        anchors = page.locator("a.result__a")
+        count = min(anchors.count(), max_results)
+
+        for i in range(count):
+            a = anchors.nth(i)
+            title = a.inner_text(timeout=2000).strip()
+            href = unwrap_ddg_url(a.get_attribute("href"))
+            domain = domain_from_url(href)
+
+            if not href or not domain:
+                continue
+
+            row = {
+                "keyword": keyword,
+                "product_group": product_group,
+                "source": "duckduckgo_search",
+                "title": title,
+                "url": href,
+                "domain": domain,
+                "snippet": None,
+                "raw_json": {
+                    "href": href,
+                    "title": title,
+                },
+            }
+
+            results.append(row)
+            print(f"[{len(results)}] {title[:90]} | {domain}")
+
+        browser.close()
+
+    return results
+
+
+def insert_rows(rows):
+    sql = text("""
+        INSERT INTO raw.google_search_results
+            (
+                keyword,
+                product_group,
+                source,
+                title,
+                url,
+                domain,
+                snippet,
+                raw_json
+            )
+        VALUES
+            (
+                :keyword,
+                :product_group,
+                :source,
+                :title,
+                :url,
+                :domain,
+                :snippet,
+                :raw_json
+            )
+        ON CONFLICT (keyword, url) DO NOTHING
+    """)
+
+    inserted = 0
+    skipped = 0
+
+    with engine.begin() as conn:
+        for row in rows:
+            result = conn.execute(sql, row)
+            if result.rowcount:
+                inserted += 1
+            else:
+                skipped += 1
+
+    return inserted, skipped
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", required=True)
+    parser.add_argument("--limit-keywords", type=int, default=5)
+    parser.add_argument("--max-results", type=int, default=10)
+    parser.add_argument("--headless", action="store_true")
+    args = parser.parse_args()
+
+    seed_rows = load_seed_rows(args.seed)
+
+    total_inserted = 0
+    total_skipped = 0
+
+    for idx, seed in enumerate(seed_rows[:args.limit_keywords], start=1):
+        product_group = seed["product_group"]
+        keyword = seed["keyword"]
+
+        print(f"\n=== [{idx}] DuckDuckGo Search: {keyword} ({product_group}) ===")
+
+        rows = crawl_ddg(
+            keyword=keyword,
+            product_group=product_group,
+            max_results=args.max_results,
+            headless=args.headless,
+        )
+
+        inserted, skipped = insert_rows(rows)
+
+        total_inserted += inserted
+        total_skipped += skipped
+
+        print(f"Inserted: {inserted}, skipped: {skipped}")
+        time.sleep(2)
+
+    print("\nDONE")
+    print(f"Total inserted: {total_inserted}")
+    print(f"Total skipped: {total_skipped}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/002d_import_manual_search_results.py
+
+```python
+import argparse
+import csv
+import json
+from urllib.parse import urlparse
+
+from sqlalchemy import text
+from core.db import engine
+
+
+def domain_from_url(url):
+    if not url:
+        return None
+    return urlparse(url).netloc.replace("www.", "")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--file", default="data/manual_search_results.csv")
+    args = parser.parse_args()
+
+    sql = text("""
+        INSERT INTO raw.google_search_results
+            (keyword, product_group, source, title, url, domain, snippet, raw_json)
+        VALUES
+            (:keyword, :product_group, 'manual_search', :title, :url, :domain, :snippet, :raw_json)
+        ON CONFLICT (keyword, url) DO NOTHING
+    """)
+
+    inserted = 0
+    skipped = 0
+
+    with open(args.file, newline="", encoding="utf-8") as f, engine.begin() as conn:
+        for row in csv.DictReader(f):
+            url = row.get("url")
+            row["domain"] = row.get("domain") or domain_from_url(url)
+            row["raw_json"] = json.dumps(dict(row), ensure_ascii=False)
+
+            result = conn.execute(sql, row)
+            if result.rowcount:
+                inserted += 1
+            else:
+                skipped += 1
+
+    print("DONE")
+    print(f"Inserted: {inserted}")
+    print(f"Skipped: {skipped}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/003_extract_vendor_candidates.py
+
+```python
+from sqlalchemy.exc import IntegrityError
+
+from core.db import SessionLocal
+from core.models import (
+    RawVendorSearchResult,
+    VendorCandidate,
+)
+
+from core.normalizer import (
+    normalize_vendor_name,
+    normalize_phone,
+    normalize_text,
+    score_vendor,
+)
+
+
+def main():
+    db = SessionLocal()
+
+    inserted = 0
+    skipped = 0
+
+    raw_rows = (
+        db.query(RawVendorSearchResult)
+        .order_by(RawVendorSearchResult.id.asc())
+        .all()
+    )
+
+    for raw in raw_rows:
+
+        normalized_name = normalize_vendor_name(raw.raw_name)
+        normalized_phone = normalize_phone(raw.raw_phone)
+        normalized_address = normalize_text(raw.raw_address)
+
+        score = score_vendor(
+            raw_name=raw.raw_name,
+            raw_phone=raw.raw_phone,
+            raw_address=raw.raw_address,
+            raw_website=raw.raw_website,
+            raw_category=raw.raw_category,
+            keyword=raw.keyword,
+        )
+
+        candidate = VendorCandidate(
+            raw_id=raw.id,
+
+            name=raw.raw_name,
+            normalized_name=normalized_name,
+
+            phone=normalized_phone,
+            address=normalized_address,
+            website=raw.raw_website,
+
+            product_keyword=raw.keyword,
+            product_group=raw.product_group,
+
+            source=raw.source,
+            confidence_score=score,
+        )
+
+        db.add(candidate)
+
+        try:
+            db.commit()
+            inserted += 1
+
+            print(
+                f"[INSERTED] "
+                f"{candidate.name} | "
+                f"score={candidate.confidence_score}"
+            )
+
+        except IntegrityError:
+            db.rollback()
+            skipped += 1
+
+            print(
+                f"[SKIPPED DUPLICATE] "
+                f"{candidate.name}"
+            )
+
+    db.close()
+
+    print("\nDONE")
+    print(f"Inserted: {inserted}")
+    print(f"Skipped: {skipped}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/003_match_vendors_from_image.py
+
+```python
+import sys
+import psycopg2
+
+DB_NAME = "vendor_crawler"
+DB_USER = "c"
+DB_HOST = "/var/run/postgresql"
+DB_PORT = 5432
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python scripts/003_match_vendors_from_image.py <candidate_id>")
+        sys.exit(1)
+
+    candidate_id = int(sys.argv[1])
+
+    conn = psycopg2.connect(
+        dbname=DB_NAME,
+        user=DB_USER,
+        host=DB_HOST,
+        port=DB_PORT,
+    )
+
+    with conn:
+        with conn.cursor() as cur:
+
+            # =========================
+            # LOAD IMAGE CANDIDATE
+            # =========================
+
+            cur.execute(
+                """
+                SELECT
+                    image_request_id,
+                    item_name_guess,
+                    category_guess,
+                    keywords
+                FROM core.image_item_candidates
+                WHERE id = %s;
+                """,
+                (candidate_id,)
+            )
+
+            row = cur.fetchone()
+
+            if not row:
+                raise ValueError("candidate not found")
+
+            image_request_id, item_name, category, keywords = row
+
+            print()
+            print("ITEM:", item_name)
+            print("CATEGORY:", category)
+            print("KEYWORDS:", keywords)
+            print()
+
+            matched_vendor_ids = set()
+
+            # =========================
+            # SEARCH VENDORS
+            # =========================
+
+            for kw in keywords:
+
+                print(f"Searching keyword: {kw}")
+
+                cur.execute(
+                    """
+                    SELECT
+                        v.id,
+                        v.name
+                    FROM core.vendors v
+                    LEFT JOIN core.vendor_products vp
+                        ON vp.vendor_id = v.id
+                    WHERE
+                        LOWER(v.name) LIKE LOWER(%s)
+                        OR LOWER(vp.product_name) LIKE LOWER(%s)
+                    LIMIT 20;
+                    """,
+                    (
+                        f"%{kw}%",
+                    )
+                )
+
+                rows = cur.fetchall()
+
+                for vendor_id, vendor_name in rows:
+
+                    if vendor_id in matched_vendor_ids:
+                        continue
+
+                    matched_vendor_ids.add(vendor_id)
+
+                    print(f"  MATCH: {vendor_name}")
+
+                    cur.execute(
+                        """
+                        INSERT INTO core.image_vendor_matches
+                            (
+                                image_request_id,
+                                vendor_id,
+                                match_reason,
+                                score
+                            )
+                        VALUES
+                            (%s, %s, %s, %s);
+                        """,
+                        (
+                            image_request_id,
+                            vendor_id,
+                            f"keyword match: {kw}",
+                            0.5
+                        )
+                    )
+
+    conn.close()
+
+    print()
+    print(f"Saved {len(matched_vendor_ids)} vendor matches")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/003b_score_vendor_candidates.py
+
+```python
+from core.db import SessionLocal
+from core.models import VendorCandidate
+from core.normalizer import normalize_text, is_generic_vendor_name
+
+
+SUPPLIER_TERMS = [
+    "supplier", "manufacturer", "factory", "wholesaler", "distributor",
+    "nhà cung cấp", "nhà phân phối", "đại lý", "tổng kho", "kho",
+    "công ty", "cty", "tnhh", "sản xuất", "xưởng", "nhà máy",
+    "thiết bị", "vật tư", "nội thất", "hóa chất", "dụng cụ",
+]
+
+BUYER_TERMS = [
+    "hotel", "resort", "villa", "homestay", "restaurant", "cafe",
+    "khách sạn", "khu nghỉ dưỡng", "nhà hàng", "quán", "bar",
+    "wyndham", "sonasea", "harbor city",
+]
+
+GENERIC_LOCATION_TERMS = [
+    "vân đồn", "van don", "quảng ninh", "quang ninh",
+    "hạ long", "ha long", "hải phòng", "hai phong",
+    "móng cái", "mong cai", "hà nội", "ha noi",
+]
+
+BAD_TERMS = ["karaoke", "spa", "gym", "pickleball", "xe máy"]
+
+
+def contains_any(text, terms):
+    text = normalize_text(text) or ""
+    return any(term in text for term in terms)
+
+
+def classify_candidate(c):
+    name = normalize_text(c.name) or ""
+    normalized_name = normalize_text(c.normalized_name) or ""
+    address = normalize_text(c.address) or ""
+    keyword = normalize_text(c.product_keyword) or ""
+    website = normalize_text(c.website) or ""
+
+    full_text = " ".join([name, normalized_name, address, keyword, website])
+
+    has_phone = bool(c.phone)
+    has_website = bool(c.website)
+    generic = is_generic_vendor_name(normalized_name)
+
+    supplier_signal = contains_any(full_text, SUPPLIER_TERMS)
+    buyer_signal = contains_any(full_text, BUYER_TERMS)
+    location_only = normalized_name in GENERIC_LOCATION_TERMS
+    bad_signal = contains_any(full_text, BAD_TERMS)
+
+    supplier_probability = 0.0
+    buyer_probability = 0.0
+    quality_score = 0.0
+    entity_type = "unknown"
+    reject_reason = None
+
+    if has_phone:
+        quality_score += 20
+    if has_website:
+        quality_score += 15
+    if address:
+        quality_score += 10
+
+    if supplier_signal:
+        quality_score += 35
+        supplier_probability += 0.55
+
+    if has_phone and supplier_signal:
+        supplier_probability += 0.20
+
+    if has_website and supplier_signal:
+        supplier_probability += 0.15
+
+    if buyer_signal:
+        buyer_probability += 0.70
+        quality_score -= 35
+
+    if location_only:
+        buyer_probability += 0.40
+        quality_score -= 60
+
+    if generic:
+        quality_score -= 40
+
+    if bad_signal:
+        quality_score -= 30
+
+    if buyer_probability >= 0.60:
+        entity_type = "buyer_entity"
+        reject_reason = "buyer_entity"
+    elif location_only:
+        entity_type = "generic_location"
+        reject_reason = "generic_location"
+    elif generic:
+        entity_type = "generic_name"
+        reject_reason = "generic_name"
+    elif supplier_probability >= 0.55:
+        entity_type = "supplier"
+    elif has_phone and address:
+        entity_type = "possible_supplier"
+    else:
+        entity_type = "unknown"
+
+    quality_score = max(0, min(100, quality_score))
+    supplier_probability = max(0, min(1, supplier_probability))
+    buyer_probability = max(0, min(1, buyer_probability))
+
+    if reject_reason:
+        new_status = "rejected"
+    elif quality_score >= 60 and supplier_probability >= 0.55:
+        new_status = "approved"
+    elif quality_score >= 35:
+        new_status = "reviewed"
+    else:
+        new_status = "new"
+
+    return {
+        "entity_type": entity_type,
+        "quality_score": quality_score,
+        "supplier_probability": supplier_probability,
+        "buyer_probability": buyer_probability,
+        "reject_reason": reject_reason,
+        "review_priority": int(quality_score),
+        "has_phone": has_phone,
+        "has_website": has_website,
+        "is_generic_name": generic,
+        "status": new_status,
+    }
+
+
+def main():
+    db = SessionLocal()
+    rows = db.query(VendorCandidate).all()
+
+    updated = 0
+
+    for c in rows:
+        result = classify_candidate(c)
+
+        c.entity_type = result["entity_type"]
+        c.quality_score = result["quality_score"]
+        c.supplier_probability = result["supplier_probability"]
+        c.buyer_probability = result["buyer_probability"]
+        c.reject_reason = result["reject_reason"]
+        c.review_priority = result["review_priority"]
+        c.has_phone = result["has_phone"]
+        c.has_website = result["has_website"]
+        c.is_generic_name = result["is_generic_name"]
+
+        if c.status in ("new", "reviewed", "rejected"):
+            c.status = result["status"]
+
+        updated += 1
+
+    db.commit()
+    db.close()
+
+    print("DONE")
+    print(f"Scored: {updated}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/003c_extract_search_vendor_candidates.py
+
+```python
+from sqlalchemy import text
+from core.db import engine
+
+
+sql = text("""
+INSERT INTO staging.vendor_candidates
+    (
+        name,
+        normalized_name,
+        phone,
+        address,
+        website,
+        product_keyword,
+        product_group,
+        source,
+        confidence_score,
+        status
+    )
+SELECT
+    title AS name,
+    LOWER(title) AS normalized_name,
+    NULL AS phone,
+    NULL AS address,
+    url AS website,
+    keyword AS product_keyword,
+    product_group,
+    source,
+    60 AS confidence_score,
+    'new' AS status
+FROM raw.google_search_results
+ON CONFLICT (normalized_name, phone, address) DO NOTHING;
+""")
+
+
+def main():
+    with engine.begin() as conn:
+        result = conn.execute(sql)
+
+    print("DONE")
+    print(f"Inserted candidates: {result.rowcount}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/004_add_vendor_product.py
+
+```python
+import sys
+import psycopg2
+
+DB_NAME = "vendor_crawler"
+DB_USER = "c"
+DB_HOST = "/var/run/postgresql"
+DB_PORT = 5432
+
+
+def main():
+
+    if len(sys.argv) < 3:
+        print(
+            "Usage: python scripts/004_add_vendor_product.py <vendor_id> <product_name>"
+        )
+        sys.exit(1)
+
+    vendor_id = int(sys.argv[1])
+
+    product_name = " ".join(sys.argv[2:]).strip()
+
+    conn = psycopg2.connect(
+        dbname=DB_NAME,
+        user=DB_USER,
+        host=DB_HOST,
+        port=DB_PORT,
+    )
+
+    with conn:
+        with conn.cursor() as cur:
+
+            cur.execute(
+                """
+                INSERT INTO core.vendor_products
+                    (
+                        vendor_id,
+                        product_name
+                    )
+                VALUES
+                    (%s, %s)
+                RETURNING id;
+                """,
+                (
+                    vendor_id,
+                    product_name,
+                )
+            )
+
+            new_id = cur.fetchone()[0]
+
+    conn.close()
+
+    print(f"Saved vendor product ID: {new_id}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/004_promote_to_core.py
+
+```python
+from sqlalchemy.exc import IntegrityError
+
+from core.db import SessionLocal
+from core.models import VendorCandidate, Vendor
+from core.normalizer import similarity
+
+
+MIN_QUALITY_SCORE = 60
+MIN_SUPPLIER_PROBABILITY = 0.55
+SIMILARITY_THRESHOLD = 0.92
+
+
+def vendor_exists(db, normalized_name):
+    existing = db.query(Vendor).all()
+
+    for v in existing:
+        score = similarity(normalized_name, v.normalized_name)
+
+        if score >= SIMILARITY_THRESHOLD:
+            return v
+
+    return None
+
+
+def main():
+    db = SessionLocal()
+
+    inserted = 0
+    skipped = 0
+    rejected = 0
+
+    candidates = (
+        db.query(VendorCandidate)
+        .filter(VendorCandidate.status == "approved")
+        .filter(VendorCandidate.entity_type.in_(["supplier", "possible_supplier"]))
+        .filter(VendorCandidate.quality_score >= MIN_QUALITY_SCORE)
+        .filter(VendorCandidate.supplier_probability >= MIN_SUPPLIER_PROBABILITY)
+        .order_by(VendorCandidate.quality_score.desc())
+        .all()
+    )
+
+    print(f"Candidates to promote: {len(candidates)}")
+
+    for c in candidates:
+
+        existing = vendor_exists(db, c.normalized_name)
+
+        if existing:
+            c.status = "promoted"
+            db.commit()
+
+            skipped += 1
+            print(f"[FUZZY DUPLICATE] {c.name}")
+            continue
+
+        vendor = Vendor(
+            name=c.name,
+            normalized_name=c.normalized_name,
+            phone=c.phone,
+            address=c.address,
+            website=c.website,
+            category=c.product_group,
+            status="active",
+        )
+
+        db.add(vendor)
+
+        try:
+            db.commit()
+
+            c.status = "promoted"
+            db.commit()
+
+            inserted += 1
+
+            print(
+                f"[PROMOTED] {c.name} "
+                f"| quality={c.quality_score} "
+                f"| supplier_prob={c.supplier_probability}"
+            )
+
+        except IntegrityError:
+            db.rollback()
+            skipped += 1
+            print(f"[DB DUPLICATE] {c.name}")
+
+    db.close()
+
+    print("\nDONE")
+    print(f"Promoted: {inserted}")
+    print(f"Skipped: {skipped}")
+    print(f"Rejected: {rejected}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/004b_cleanup_core_vendors.py
+
+```python
+import json
+
+from core.db import SessionLocal
+from core.models import Vendor
+from core.normalizer import normalize_text
+
+
+with open("config/category_rules.json", "r", encoding="utf-8") as f:
+    CATEGORY_RULES = json.load(f)
+
+
+GLOBAL_KEEP_TERMS = [
+    "supplier",
+    "manufacturer",
+    "factory",
+    "industrial",
+    "công ty",
+    "tnhh",
+    "jsc",
+    "joint stock",
+    "công nghiệp",
+    "thiết bị",
+    "distributor",
+]
+
+GLOBAL_REJECT_TERMS = [
+    "hotel",
+    "resort",
+    "villa",
+    "homestay",
+    "restaurant",
+    "buffet",
+    "bbq",
+    "cafe",
+    "coffee",
+    "bar",
+    "karaoke",
+    "wedding",
+    "palace",
+    "swimming pool",
+    "bể bơi",
+]
+
+
+def has_any(text, terms):
+    return any(t in text for t in terms)
+
+
+def get_category_terms(category):
+    if not category:
+        return [], []
+
+    rules = CATEGORY_RULES.get(category)
+
+    if not rules:
+        return [], []
+
+    return (
+        [normalize_text(x) for x in rules.get("keep_terms", [])],
+        [normalize_text(x) for x in rules.get("reject_terms", [])],
+    )
+
+
+def score_vendor(v):
+    name = normalize_text(v.name) or ""
+    address = normalize_text(v.address) or ""
+    category = normalize_text(v.category) or ""
+    website = normalize_text(v.website) or ""
+
+    text = " ".join([name, address, category, website])
+
+    category_keep, category_reject = get_category_terms(v.category)
+
+    quality = 0
+    supplier_prob = 0.0
+    buyer_prob = 0.0
+
+    vendor_type = "unknown"
+    reject_reason = None
+
+    if v.phone:
+        quality += 20
+
+    if v.website:
+        quality += 15
+
+    if v.address:
+        quality += 10
+
+    if has_any(text, GLOBAL_KEEP_TERMS):
+        quality += 20
+        supplier_prob += 0.35
+
+    if has_any(text, category_keep):
+        quality += 30
+        supplier_prob += 0.40
+
+    if has_any(text, GLOBAL_REJECT_TERMS):
+        quality -= 35
+        buyer_prob += 0.55
+
+    if has_any(text, category_reject):
+        quality -= 40
+        buyer_prob += 0.35
+
+    quality = max(0, min(100, quality))
+    supplier_prob = max(0, min(1, supplier_prob))
+    buyer_prob = max(0, min(1, buyer_prob))
+
+    if buyer_prob >= 0.70 and supplier_prob < 0.55:
+        vendor_type = "buyer_entity"
+        reject_reason = "buyer_entity"
+
+    elif supplier_prob >= 0.55:
+        vendor_type = "supplier"
+
+    elif v.phone and v.address:
+        vendor_type = "possible_supplier"
+
+    else:
+        vendor_type = "unknown"
+
+    return vendor_type, quality, supplier_prob, buyer_prob, reject_reason
+
+
+def main():
+    db = SessionLocal()
+
+    vendors = db.query(Vendor).all()
+
+    updated = 0
+    rejected = 0
+    kept = 0
+
+    for v in vendors:
+
+        vendor_type, quality, supplier_prob, buyer_prob, reject_reason = score_vendor(v)
+
+        v.vendor_type = vendor_type
+        v.quality_score = quality
+        v.supplier_probability = supplier_prob
+        v.buyer_probability = buyer_prob
+        v.reject_reason = reject_reason
+
+        if reject_reason and not v.is_verified:
+            v.status = "rejected_by_rule"
+            rejected += 1
+
+        else:
+            if v.status == "rejected_by_rule":
+                v.status = "active"
+
+            kept += 1
+
+        updated += 1
+
+    db.commit()
+    db.close()
+
+    print("DONE")
+    print(f"Updated: {updated}")
+    print(f"Kept: {kept}")
+    print(f"Rejected by rule: {rejected}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/005_auto_extract_vendor_products.py
+
+```python
+# scripts/005_auto_extract_vendor_products.py
+
+import psycopg2
+
+DB_NAME = "vendor_crawler"
+DB_USER = "c"
+DB_HOST = "/var/run/postgresql"
+DB_PORT = 5432
+
+KEYWORDS = [
+    "pool furniture",
+    "outdoor furniture",
+    "sofa",
+    "cushion",
+    "security service",
+    "cleaning chemical",
+    "minibar",
+    "built-in bench seating",
+    "outdoor bench",
+    "pool bench",
+    "resort furniture",
+]
+
+
+def main():
+    conn = psycopg2.connect(
+        dbname=DB_NAME,
+        user=DB_USER,
+        host=DB_HOST,
+        port=DB_PORT,
+    )
+
+    inserted = 0
+
+    with conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT id, name, description
+                FROM core.vendors
+                WHERE description IS NOT NULL
+                  AND description <> '';
+            """)
+
+            vendors = cur.fetchall()
+
+            for vendor_id, vendor_name, description in vendors:
+                description_lower = description.lower()
+
+                for kw in KEYWORDS:
+                    if kw.lower() in description_lower:
+                        cur.execute("""
+                            INSERT INTO core.vendor_products
+                                (vendor_id, product_name, category)
+                            VALUES
+                                (%s, %s, %s);
+                        """, (vendor_id, kw, "auto_extracted"))
+
+                        inserted += 1
+                        print(f"Inserted: {vendor_name} -> {kw}")
+
+    conn.close()
+    print(f"Done. Inserted {inserted} vendor_products.")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/005_export_staging_review.py
+
+```python
+import pandas as pd
+
+from core.db import SessionLocal
+from core.models import VendorCandidate
+
+
+OUTPUT_FILE = "data/staging_vendor_review.xlsx"
+
+
+def main():
+    db = SessionLocal()
+
+    rows = (
+        db.query(VendorCandidate)
+        .order_by(
+            VendorCandidate.confidence_score.desc(),
+            VendorCandidate.id.asc(),
+        )
+        .all()
+    )
+
+    data = []
+
+    for r in rows:
+        data.append({
+            "candidate_id": r.id,
+            "name": r.name,
+            "normalized_name": r.normalized_name,
+            "phone": r.phone,
+            "address": r.address,
+            "website": r.website,
+            "product_group": r.product_group,
+            "product_keyword": r.product_keyword,
+            "source": r.source,
+            "confidence_score": r.confidence_score,
+            "status": r.status,
+            "review_note": "",
+        })
+
+    df = pd.DataFrame(data)
+
+    with pd.ExcelWriter(
+        OUTPUT_FILE,
+        engine="openpyxl"
+    ) as writer:
+
+        df.to_excel(
+            writer,
+            sheet_name="vendor_review",
+            index=False,
+        )
+
+        ws = writer.sheets["vendor_review"]
+
+        widths = {
+            "A": 12,
+            "B": 40,
+            "C": 35,
+            "D": 18,
+            "E": 60,
+            "F": 35,
+            "G": 18,
+            "H": 40,
+            "I": 18,
+            "J": 18,
+            "K": 15,
+            "L": 40,
+        }
+
+        for col, width in widths.items():
+            ws.column_dimensions[col].width = width
+
+    db.close()
+
+    print(f"Exported: {OUTPUT_FILE}")
+    print(f"Rows: {len(df)}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/006_enqueue_crawl_job.py
+
+```python
+import argparse
+import csv
+from datetime import datetime
+
+from core.db import SessionLocal
+from core.models import CrawlJob, CrawlJobItem
+
+
+def load_seed_rows(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", required=True)
+    parser.add_argument("--name", default=None)
+    parser.add_argument("--limit-keywords", type=int, default=None)
+    args = parser.parse_args()
+
+    rows = load_seed_rows(args.seed)
+
+    if args.limit_keywords:
+        rows = rows[:args.limit_keywords]
+
+    db = SessionLocal()
+
+    job = CrawlJob(
+        name=args.name or f"crawl job {datetime.utcnow().isoformat()}",
+        seed_file=args.seed,
+        status="pending",
+        total_items=len(rows),
+        completed_items=0,
+        failed_items=0,
+    )
+
+    db.add(job)
+    db.commit()
+    db.refresh(job)
+
+    job_id = job.id
+
+    for row in rows:
+        item = CrawlJobItem(
+            job_id=job_id,
+            product_group=row["product_group"],
+            keyword=row["keyword"],
+            status="pending",
+        )
+        db.add(item)
+
+    db.commit()
+
+    print(f"Created job_id={job_id}")
+    print(f"Items={len(rows)}")
+
+    db.close()
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/006_google_lens_search.py
+
+```python
+# scripts/006_google_lens_search.py
+
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python scripts/006_google_lens_search.py <image_path>")
+        sys.exit(1)
+
+    image_path = Path(sys.argv[1]).expanduser().resolve()
+
+    if not image_path.exists():
+        raise FileNotFoundError(image_path)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=False,
+            slow_mo=300,
+        )
+
+        page = browser.new_page()
+
+        # Google Images upload page
+        page.goto("https://images.google.com/", wait_until="domcontentloaded")
+
+        print("Opened Google Images")
+        print("Image:", image_path)
+
+        # Click camera / lens button
+        try:
+            page.get_by_label("Search by image").click(timeout=5000)
+        except Exception:
+            print("Could not auto-click camera button.")
+            print("Please click the camera / Google Lens icon manually.")
+
+        # Upload image
+        try:
+            file_input = page.locator("input[type='file']")
+            file_input.set_input_files(str(image_path))
+            print("Uploaded image to Google Lens.")
+        except Exception:
+            print("Could not auto-upload image.")
+            print("Please upload manually:", image_path)
+
+        print()
+        print("Browser is open. Review Google Lens results manually.")
+        print("Press ENTER here to close browser.")
+        input()
+
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/007_crawl_worker.py
+
+```python
+from datetime import datetime
+from sqlalchemy.exc import IntegrityError
+
+from core.db import SessionLocal
+from core.models import (
+    CrawlJob,
+    CrawlJobItem,
+    RawVendorSearchResult,
+)
+
+from crawlers.google_maps_crawler import crawl_google_maps
+
+
+def insert_raw_rows(db, rows):
+    inserted = 0
+
+    for row in rows:
+        obj = RawVendorSearchResult(
+            keyword=row.get("keyword"),
+            product_group=row.get("product_group"),
+            source=row.get("source", "google_maps"),
+            raw_name=row.get("raw_name"),
+            raw_address=row.get("raw_address"),
+            raw_phone=row.get("raw_phone"),
+            raw_website=row.get("raw_website"),
+            raw_category=row.get("raw_category"),
+            rating=row.get("rating"),
+            raw_json=row,
+        )
+
+        db.add(obj)
+
+        try:
+            db.commit()
+            inserted += 1
+
+        except IntegrityError:
+            db.rollback()
+
+    return inserted
+
+
+def process_job(job_id):
+    db = SessionLocal()
+
+    job = db.query(CrawlJob).filter_by(id=job_id).first()
+
+    if not job:
+        print("Job not found")
+        return
+
+    job.status = "running"
+    job.started_at = datetime.utcnow()
+    db.commit()
+
+    items = (
+        db.query(CrawlJobItem)
+        .filter_by(job_id=job_id, status="pending")
+        .order_by(CrawlJobItem.id.asc())
+        .all()
+    )
+
+    for item in items:
+        try:
+            print(f"\n=== Crawling: {item.keyword} ===")
+
+            item.status = "running"
+            item.started_at = datetime.utcnow()
+            db.commit()
+
+            rows = crawl_google_maps(
+                keyword=item.keyword,
+                product_group=item.product_group,
+                max_results=5,
+                headless=True,
+            )
+
+            inserted = insert_raw_rows(db, rows)
+
+            item.status = "done"
+            item.result_count = inserted
+            item.finished_at = datetime.utcnow()
+
+            job.completed_items += 1
+
+            db.commit()
+
+            print(f"Inserted: {inserted}")
+
+        except Exception as e:
+            db.rollback()
+
+            item.status = "failed"
+            item.error = str(e)
+            item.finished_at = datetime.utcnow()
+
+            job.failed_items += 1
+
+            db.commit()
+
+            print(f"FAILED: {e}")
+
+    remaining = (
+        db.query(CrawlJobItem)
+        .filter(
+            CrawlJobItem.job_id == job_id,
+            CrawlJobItem.status.in_(["pending", "running"])
+        )
+        .count()
+    )
+
+    if remaining == 0:
+        job.status = "done"
+        job.finished_at = datetime.utcnow()
+        db.commit()
+
+    db.close()
+
+    print("\nJOB COMPLETE")
+
+
+def main():
+    db = SessionLocal()
+
+    job = (
+        db.query(CrawlJob)
+        .filter_by(status="pending")
+        .order_by(CrawlJob.id.asc())
+        .first()
+    )
+
+    db.close()
+
+    if not job:
+        print("No pending jobs")
+        return
+
+    print(f"Processing job_id={job.id}")
+    process_job(job.id)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/008_enrich_vendor_contacts.py
+
+```python
+import re
+from datetime import datetime
+from urllib.parse import urljoin
+
+import requests
+import urllib3
+from bs4 import BeautifulSoup
+
+from core.db import SessionLocal
+from core.models import Vendor
+
+
+urllib3.disable_warnings()
+
+EMAIL_REGEX = r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0 Safari/537.36"
+    )
+}
+
+
+CONTACT_PATHS = [
+    "",
+    "/contact",
+    "/contact-us",
+    "/contacts",
+    "/lien-he",
+    "/lienhe",
+    "/gioi-thieu",
+]
+
+
+def normalize_url(url):
+    if not url:
+        return None
+
+    url = url.strip()
+
+    if url.startswith("//"):
+        return "https:" + url
+
+    if not url.startswith("http"):
+        return "https://" + url
+
+    return url
+
+
+def fetch_html(url):
+    url = normalize_url(url)
+
+    if not url:
+        return None
+
+    candidates = []
+
+    if url.startswith("https://"):
+        candidates.append(url)
+        candidates.append(url.replace("https://", "http://", 1))
+    elif url.startswith("http://"):
+        candidates.append(url)
+        candidates.append(url.replace("http://", "https://", 1))
+
+    for candidate in candidates:
+        try:
+            print("FETCH:", candidate)
+
+            r = requests.get(
+                candidate,
+                headers=HEADERS,
+                timeout=20,
+                allow_redirects=True,
+                verify=False,
+            )
+
+            if r.status_code >= 400:
+                continue
+
+            if r.text:
+                return r.text
+
+        except Exception as e:
+            print("FETCH ERROR:", e)
+
+    return None
+
+
+def extract_email(html):
+    if not html:
+        return None
+
+    matches = re.findall(EMAIL_REGEX, html)
+
+    blacklist = [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".gif",
+        ".svg",
+        "example.com",
+        "domain.com",
+        "wixpress.com",
+        "sentry.io",
+    ]
+
+    for m in matches:
+        lower = m.lower()
+
+        if any(x in lower for x in blacklist):
+            continue
+
+        return m
+
+    return None
+
+
+def extract_social_links(html):
+    links = {
+        "facebook": None,
+        "telegram": None,
+        "whatsapp": None,
+        "zalo": None,
+    }
+
+    if not html:
+        return links
+
+    soup = BeautifulSoup(html, "lxml")
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        h = href.lower()
+
+        if "facebook.com" in h and not links["facebook"]:
+            links["facebook"] = href
+
+        if "t.me" in h and not links["telegram"]:
+            links["telegram"] = href
+
+        if "wa.me" in h and not links["whatsapp"]:
+            links["whatsapp"] = href
+
+        if "zalo.me" in h and not links["zalo"]:
+            links["zalo"] = href
+
+    return links
+
+
+def enrich_vendor(vendor):
+    website = normalize_url(vendor.website)
+
+    if not website:
+        return False
+
+    print(f"\n=== {vendor.id} | {vendor.name} ===")
+    print("WEBSITE:", website)
+
+    updated = False
+    lower_site = website.lower()
+
+    # Direct social URLs from Google Maps
+    if "facebook.com" in lower_site:
+        if not vendor.facebook_url:
+            vendor.facebook_url = website
+            updated = True
+        vendor.last_enriched_at = datetime.utcnow()
+        print("direct facebook:", website)
+        return updated
+
+    if "zalo.me" in lower_site:
+        if not vendor.zalo_phone:
+            vendor.zalo_phone = website
+            updated = True
+        vendor.last_enriched_at = datetime.utcnow()
+        print("direct zalo:", website)
+        return updated
+
+    found_email = None
+    found_socials = {
+        "facebook": None,
+        "telegram": None,
+        "whatsapp": None,
+        "zalo": None,
+    }
+
+    for path in CONTACT_PATHS:
+        target = urljoin(website, path)
+
+        html = fetch_html(target)
+
+        if not html:
+            continue
+
+        if not found_email:
+            found_email = extract_email(html)
+
+        socials = extract_social_links(html)
+
+        for k, v in socials.items():
+            if v and not found_socials[k]:
+                found_socials[k] = v
+
+        if found_email or any(found_socials.values()):
+            break
+
+    if found_email and not vendor.email:
+        vendor.email = found_email
+        updated = True
+
+    if found_socials["facebook"] and not vendor.facebook_url:
+        vendor.facebook_url = found_socials["facebook"]
+        updated = True
+
+    if found_socials["telegram"] and not vendor.telegram_url:
+        vendor.telegram_url = found_socials["telegram"]
+        updated = True
+
+    if found_socials["whatsapp"] and not vendor.whatsapp_phone:
+        vendor.whatsapp_phone = found_socials["whatsapp"]
+        updated = True
+
+    if found_socials["zalo"] and not vendor.zalo_phone:
+        vendor.zalo_phone = found_socials["zalo"]
+        updated = True
+
+    vendor.last_enriched_at = datetime.utcnow()
+
+    print("email:", found_email)
+    print("facebook:", found_socials["facebook"])
+    print("zalo:", found_socials["zalo"])
+
+    return updated
+
+
+def main():
+    db = SessionLocal()
+
+    vendors = (
+        db.query(Vendor)
+        .filter(Vendor.website.isnot(None))
+        .order_by(Vendor.id.asc())
+        .all()
+    )
+
+    updated_count = 0
+    checked_count = 0
+
+    for vendor in vendors:
+        try:
+            checked_count += 1
+
+            updated = enrich_vendor(vendor)
+            db.commit()
+
+            if updated:
+                updated_count += 1
+
+        except Exception as e:
+            db.rollback()
+            print("ERROR:", e)
+
+    db.close()
+
+    print("\nDONE")
+    print("Checked:", checked_count)
+    print("Updated:", updated_count)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/008b_enrich_vendor_websites.py
+
+```python
+import re
+import time
+from datetime import datetime
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+from sqlalchemy import text
+
+from core.db import engine
+
+
+EMAIL_REGEX = re.compile(
+    r'([a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)'
+)
+
+PHONE_REGEX = re.compile(
+    r'(\+?\d[\d\s\-\(\)]{7,}\d)'
+)
+
+
+def extract_contacts(html, base_url):
+    soup = BeautifulSoup(html, "html.parser")
+
+    text_content = soup.get_text(" ", strip=True)
+
+    emails = list(set(EMAIL_REGEX.findall(text_content)))
+
+    phones = list(set(PHONE_REGEX.findall(text_content)))
+
+    facebook_url = None
+    contact_page = None
+    zalo = None
+    whatsapp = None
+
+    for a in soup.find_all("a", href=True):
+
+        href = a["href"]
+
+        if "facebook.com" in href and not facebook_url:
+            facebook_url = href
+
+        if "zalo.me" in href and not zalo:
+            zalo = href
+
+        if "wa.me" in href and not whatsapp:
+            whatsapp = href
+
+        if (
+            "contact" in href.lower()
+            or "lien-he" in href.lower()
+        ):
+            contact_page = urljoin(base_url, href)
+
+    return {
+        "email": emails[0] if emails else None,
+        "phone": phones[0] if phones else None,
+        "facebook_url": facebook_url,
+        "contact_page": contact_page,
+        "zalo": zalo,
+        "whatsapp": whatsapp,
+    }
+
+
+def main():
+
+    sql = text("""
+        SELECT id, website
+        FROM core.vendors
+        WHERE website IS NOT NULL
+        AND enrichment_status = 'pending'
+        ORDER BY is_verified DESC, id DESC
+        LIMIT 100
+    """)
+
+    with engine.begin() as conn:
+        vendors = conn.execute(sql).fetchall()
+
+    print(f"Found vendors: {len(vendors)}")
+
+    enriched = 0
+    failed = 0
+
+    for v in vendors:
+
+        vendor_id = v.id
+        website = v.website
+
+        print(f"\n=== {vendor_id} | {website}")
+
+        try:
+
+            r = requests.get(
+                website,
+                timeout=15,
+                headers={
+                    "User-Agent": (
+                        "Mozilla/5.0 "
+                        "(X11; Linux x86_64) "
+                        "AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) "
+                        "Chrome/134 Safari/537.36"
+                    )
+                }
+            )
+
+            html = r.text
+
+            data = extract_contacts(html, website)
+
+            update_sql = text("""
+                UPDATE core.vendors
+                SET
+                    email = COALESCE(email, :email),
+                    phone = COALESCE(phone, :phone),
+                    facebook_url = COALESCE(facebook_url, :facebook_url),
+                    contact_page = COALESCE(contact_page, :contact_page),
+                    zalo = COALESCE(zalo, :zalo),
+                    whatsapp = COALESCE(whatsapp, :whatsapp),
+                    enrichment_status = 'done',
+                    enriched_at = NOW()
+                WHERE id = :vendor_id
+            """)
+
+            with engine.begin() as conn:
+                conn.execute(update_sql, {
+                    "vendor_id": vendor_id,
+                    **data
+                })
+
+            enriched += 1
+
+            print("EMAIL:", data["email"])
+            print("PHONE:", data["phone"])
+
+        except Exception as e:
+
+            failed += 1
+
+            print("ERROR:", e)
+
+        time.sleep(2)
+
+    print("\nDONE")
+    print("Enriched:", enriched)
+    print("Failed:", failed)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/009_google_maps_detail_extractor.py
+
+```python
+import argparse
+import re
+import time
+from datetime import datetime
+
+from playwright.sync_api import sync_playwright
+from sqlalchemy import text
+
+from core.db import SessionLocal
+from core.models import RawVendorSearchResult
+
+
+EMAIL_REGEX = r'[\w\.-]+@[\w\.-]+\.\w+'
+
+
+def safe_text(locator, timeout=1500):
+    try:
+        if locator.count() > 0:
+            return locator.first.inner_text(timeout=timeout).strip()
+    except Exception:
+        return None
+    return None
+
+
+def safe_attr(locator, attr, timeout=1500):
+    try:
+        if locator.count() > 0:
+            return locator.first.get_attribute(attr, timeout=timeout)
+    except Exception:
+        return None
+    return None
+
+
+def extract_review_count(page):
+    try:
+        text_value = safe_text(page.locator('button[jsaction*="pane.rating.moreReviews"]'))
+        if not text_value:
+            return None
+
+        m = re.search(r"([\d,\.]+)", text_value)
+        if not m:
+            return None
+
+        return int(m.group(1).replace(",", "").replace(".", ""))
+    except Exception:
+        return None
+
+
+def extract_website(page):
+    selectors = [
+        'a[data-item-id="authority"]',
+        'a[aria-label^="Website"]',
+        'a[href^="http"]:has-text("Website")',
+    ]
+
+    for sel in selectors:
+        try:
+            loc = page.locator(sel).first
+            if loc.count() > 0:
+                href = loc.get_attribute("href")
+                if href:
+                    return href
+        except Exception:
+            pass
+
+    return None
+
+
+def extract_phone(page):
+    selectors = [
+        'button[data-item-id^="phone"] div.fontBodyMedium',
+        'button[aria-label^="Phone"]',
+    ]
+
+    for sel in selectors:
+        value = safe_text(page.locator(sel))
+        if value:
+            return value
+
+    return None
+
+
+def extract_address(page):
+    selectors = [
+        'button[data-item-id="address"] div.fontBodyMedium',
+        'button[aria-label^="Address"]',
+    ]
+
+    for sel in selectors:
+        value = safe_text(page.locator(sel))
+        if value:
+            return value
+
+    return None
+
+
+def extract_category(page):
+    value = safe_text(page.locator('button[jsaction*="category"]'))
+    return value
+
+
+def extract_plus_code(page):
+    value = safe_text(page.locator('button[data-item-id="oloc"] div.fontBodyMedium'))
+    return value
+
+
+def extract_opening_hours(page):
+    try:
+        btn = page.locator('button[data-item-id="oh"]').first
+        if btn.count() > 0:
+            return btn.inner_text(timeout=1500).strip()
+    except Exception:
+        return None
+
+    return None
+
+
+def extract_email_from_page_text(page):
+    try:
+        body = page.locator("body").inner_text(timeout=3000)
+        matches = re.findall(EMAIL_REGEX, body)
+        if matches:
+            return matches[0]
+    except Exception:
+        return None
+
+    return None
+
+
+def scrape_detail(page, url):
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    time.sleep(4)
+
+    return {
+        "raw_website": extract_website(page),
+        "raw_phone": extract_phone(page),
+        "raw_address": extract_address(page),
+        "raw_category": extract_category(page),
+        "review_count": extract_review_count(page),
+        "opening_hours": extract_opening_hours(page),
+        "plus_code": extract_plus_code(page),
+        "email": extract_email_from_page_text(page),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--headless", action="store_true")
+    args = parser.parse_args()
+
+    db = SessionLocal()
+
+    rows = (
+        db.query(RawVendorSearchResult)
+        .filter(RawVendorSearchResult.source == "google_maps")
+        .filter(RawVendorSearchResult.detail_scraped == False)  # noqa
+        .order_by(RawVendorSearchResult.id.asc())
+        .limit(args.limit)
+        .all()
+    )
+
+    print(f"Rows to detail scrape: {len(rows)}")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=args.headless)
+        page = browser.new_page(viewport={"width": 1366, "height": 768})
+
+        for row in rows:
+            try:
+                raw_json = row.raw_json or {}
+                url = raw_json.get("url")
+
+                if not url:
+                    row.detail_scraped = True
+                    row.enriched_at = datetime.utcnow()
+                    db.commit()
+                    continue
+
+                print(f"\n=== {row.id} | {row.raw_name} ===")
+
+                data = scrape_detail(page, url)
+
+                for key, value in data.items():
+                    if value:
+                        setattr(row, key, value)
+
+                row.detail_scraped = True
+                row.enriched_at = datetime.utcnow()
+
+                db.commit()
+
+                print("website:", row.raw_website)
+                print("phone:", row.raw_phone)
+                print("category:", row.raw_category)
+                print("reviews:", row.review_count)
+
+            except Exception as e:
+                db.rollback()
+
+                db.execute(
+                    text("""
+                        UPDATE raw.vendor_search_results
+                        SET detail_scraped = TRUE,
+                            enriched_at = NOW()
+                        WHERE id = :id
+                    """),
+                    {"id": row.id},
+                )
+                db.commit()
+
+                print("FAILED:", e)
+
+        browser.close()
+
+    db.close()
+
+    print("\nDONE")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/009b_classify_from_website.py
+
+```python
+from sqlalchemy import text
+
+from core.db import engine
+from core.normalizer import normalize_text
+
+from core.domain_rules import (
+    SUPPLIER_DOMAIN_PATTERNS,
+    BUYER_DOMAIN_PATTERNS,
+    SUPPLIER_NAME_PATTERNS,
+    BUYER_NAME_PATTERNS,
+    OVERRIDE_SUPPLIER_PATTERNS,
+)
+
+
+def has_any(text, patterns):
+    text = normalize_text(text) or ""
+
+    return any(
+        normalize_text(p) in text
+        for p in patterns
+    )
+
+
+def classify(vendor):
+
+    text = " ".join([
+        vendor["name"] or "",
+        vendor["website"] or "",
+        vendor["facebook_url"] or "",
+        vendor["email"] or "",
+    ])
+
+    supplier_signal = (
+        has_any(text, SUPPLIER_DOMAIN_PATTERNS)
+        or has_any(text, SUPPLIER_NAME_PATTERNS)
+    )
+
+    buyer_signal = (
+        has_any(text, BUYER_DOMAIN_PATTERNS)
+        or has_any(text, BUYER_NAME_PATTERNS)
+    )
+
+    override_supplier = has_any(
+        text,
+        OVERRIDE_SUPPLIER_PATTERNS
+    )
+
+    if override_supplier:
+        return {
+            "vendor_type": "supplier",
+            "quality_score": 90,
+            "supplier_probability": 0.90,
+            "buyer_probability": 0.10,
+            "status": "active",
+        }
+
+    if supplier_signal and not buyer_signal:
+        return {
+            "vendor_type": "supplier",
+            "quality_score": 85,
+            "supplier_probability": 0.85,
+            "buyer_probability": 0.10,
+            "status": "active",
+        }
+
+    if buyer_signal and not supplier_signal:
+        return {
+            "vendor_type": "buyer_entity",
+            "quality_score": 20,
+            "supplier_probability": 0.10,
+            "buyer_probability": 0.90,
+            "status": "rejected_by_website",
+        }
+
+    return None
+
+
+def main():
+
+    sql = text("""
+        SELECT
+            id,
+            name,
+            website,
+            facebook_url,
+            email,
+            vendor_type,
+            status
+        FROM core.vendors
+        WHERE website IS NOT NULL
+    """)
+
+    with engine.begin() as conn:
+        vendors = conn.execute(sql).mappings().all()
+
+    updated = 0
+    supplier_count = 0
+    buyer_count = 0
+
+    for v in vendors:
+
+        result = classify(v)
+
+        if not result:
+            continue
+
+        update_sql = text("""
+            UPDATE core.vendors
+            SET
+                vendor_type = :vendor_type,
+                quality_score = GREATEST(quality_score, :quality_score),
+                supplier_probability = GREATEST(supplier_probability, :supplier_probability),
+                buyer_probability = GREATEST(buyer_probability, :buyer_probability),
+                status = :status
+            WHERE id = :vendor_id
+        """)
+
+        with engine.begin() as conn:
+            conn.execute(update_sql, {
+                "vendor_id": v["id"],
+                **result,
+            })
+
+        updated += 1
+
+        if result["vendor_type"] == "supplier":
+            supplier_count += 1
+            print(f"[SUPPLIER] {v['name']}")
+
+        else:
+            buyer_count += 1
+            print(f"[BUYER] {v['name']}")
+
+    print("\nDONE")
+    print("Updated:", updated)
+    print("Supplier:", supplier_count)
+    print("Buyer:", buyer_count)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/009c_finalize_vendor_decision.py
+
+```python
+from sqlalchemy import text
+
+from core.db import engine
+
+
+SUPPLIER_THRESHOLD = 0.30
+BUYER_THRESHOLD = -0.30
+
+
+def decide(v):
+
+    supplier = v["supplier_probability"] or 0
+    buyer = v["buyer_probability"] or 0
+
+    final_score = round(supplier - buyer, 3)
+
+    decision = "review_required"
+    review_required = True
+    status = v["status"]
+
+    if final_score >= SUPPLIER_THRESHOLD:
+
+        decision = "supplier"
+
+        review_required = False
+
+        if status.startswith("rejected"):
+            status = "active"
+
+    elif final_score <= BUYER_THRESHOLD:
+
+        decision = "buyer_entity"
+
+        review_required = False
+
+        status = "rejected_final"
+
+    return {
+        "final_score": final_score,
+        "decision": decision,
+        "review_required": review_required,
+        "status": status,
+    }
+
+
+def main():
+
+    sql = text("""
+        SELECT
+            id,
+            name,
+            supplier_probability,
+            buyer_probability,
+            status
+        FROM core.vendors
+    """)
+
+    with engine.begin() as conn:
+        vendors = conn.execute(sql).mappings().all()
+
+    updated = 0
+    suppliers = 0
+    buyers = 0
+    reviews = 0
+
+    for v in vendors:
+
+        result = decide(v)
+
+        update_sql = text("""
+            UPDATE core.vendors
+            SET
+                final_decision_score = :final_score,
+                final_decision = :decision,
+                review_required = :review_required,
+                status = :status
+            WHERE id = :vendor_id
+        """)
+
+        with engine.begin() as conn:
+            conn.execute(update_sql, {
+                "vendor_id": v["id"],
+                **result,
+            })
+
+        updated += 1
+
+        if result["decision"] == "supplier":
+            suppliers += 1
+
+        elif result["decision"] == "buyer_entity":
+            buyers += 1
+
+        else:
+            reviews += 1
+
+    print("\nDONE")
+    print("Updated:", updated)
+    print("Supplier:", suppliers)
+    print("Buyer:", buyers)
+    print("Review required:", reviews)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/010_generate_rfq_targets.py
+
+```python
+import argparse
+
+from core.db import SessionLocal
+from core.models import Vendor
+
+from sqlalchemy import text
+
+
+def pick_channel(vendor):
+    if vendor.email:
+        return "email", vendor.email
+
+    if vendor.facebook_url:
+        return "facebook", vendor.facebook_url
+
+    if vendor.zalo_phone:
+        return "zalo", vendor.zalo_phone
+
+    if vendor.phone:
+        return "phone", vendor.phone
+
+    return None, None
+
+
+def is_bad_contact(contact):
+    if not contact:
+        return True
+
+    c = contact.lower()
+
+    bad_terms = [
+        "sharer.php",
+        "trangvang",
+        "facebook.com/share",
+        "mibextid",
+        "vincom",
+    ]
+
+    return any(x in c for x in bad_terms)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--campaign-name", required=True)
+    parser.add_argument("--product-group", required=True)
+
+    args = parser.parse_args()
+
+    db = SessionLocal()
+
+    # create campaign
+    result = db.execute(
+        text("""
+            INSERT INTO core.rfq_campaigns (
+                name,
+                product_group,
+                status
+            )
+            VALUES (
+                :name,
+                :group,
+                'draft'
+            )
+            RETURNING id
+        """),
+        {
+            "name": args.campaign_name,
+            "group": args.product_group,
+        }
+    )
+
+    campaign_id = result.fetchone()[0]
+
+    vendors = (
+        db.query(Vendor)
+        .filter(Vendor.category == args.product_group)
+        .filter(Vendor.status == "active")
+        .all()
+    )
+
+    inserted = 0
+    skipped = 0
+
+    for vendor in vendors:
+
+        channel, contact = pick_channel(vendor)
+
+        if is_bad_contact(contact):
+            skipped += 1
+            continue
+
+        if not channel or not contact:
+            skipped += 1
+            continue
+
+        db.execute(
+            text("""
+                INSERT INTO core.rfq_targets (
+                    campaign_id,
+                    vendor_id,
+                    channel,
+                    contact_value,
+                    send_status
+                )
+                VALUES (
+                    :campaign_id,
+                    :vendor_id,
+                    :channel,
+                    :contact,
+                    'pending'
+                )
+            """),
+            {
+                "campaign_id": campaign_id,
+                "vendor_id": vendor.id,
+                "channel": channel,
+                "contact": contact,
+            }
+        )
+
+        inserted += 1
+
+        print(
+            f"[TARGET] "
+            f"{vendor.name} "
+            f"| {channel} "
+            f"| {contact}"
+        )
+
+    db.commit()
+    db.close()
+
+    print("\nDONE")
+    print("Campaign ID:", campaign_id)
+    print("Targets:", inserted)
+    print("Skipped:", skipped)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/010_generate_rfq_targets_v2.py
+
+```python
+import argparse
+from datetime import datetime
+
+import pandas as pd
+from sqlalchemy import text
+
+from core.db import engine
+
+
+def build_must_any_filter(terms):
+    if not terms:
+        return "", {}
+
+    clauses = []
+    params = {}
+
+    for i, term in enumerate(terms):
+        key = f"term_{i}"
+        clauses.append(f"""
+            (
+                name ILIKE :{key}
+                OR address ILIKE :{key}
+                OR website ILIKE :{key}
+            )
+        """)
+        params[key] = f"%{term}%"
+
+    return " AND (" + " OR ".join(clauses) + ")", params
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--category", required=True)
+    parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--output", default=None)
+    parser.add_argument(
+        "--must-any",
+        default="",
+        help="Comma-separated terms that must appear in name/address/website/category"
+    )
+    args = parser.parse_args()
+
+    must_terms = [
+        x.strip()
+        for x in args.must_any.split(",")
+        if x.strip()
+    ]
+
+    output = args.output or f"data/rfq_targets_{args.category}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+
+    must_sql, must_params = build_must_any_filter(must_terms)
+
+    sql = f"""
+        SELECT
+            id,
+            name,
+            phone,
+            email,
+            website,
+            facebook_url,
+            address,
+            category,
+            vendor_type,
+            quality_score,
+            supplier_probability,
+            buyer_probability,
+            is_verified,
+            response_score,
+            preferred_supplier,
+            blacklist,
+            status
+        FROM core.vendors
+        WHERE status = 'active'
+          AND blacklist = FALSE
+          AND category = :category
+          AND vendor_type IN ('supplier', 'possible_supplier')
+          AND (
+                is_verified = TRUE
+                OR quality_score >= 50
+                OR supplier_probability >= 0.55
+          )
+          {must_sql}
+        ORDER BY
+            is_verified DESC,
+            preferred_supplier DESC,
+            supplier_probability DESC,
+            quality_score DESC,
+            response_score DESC,
+            id DESC
+        LIMIT :limit
+    """
+
+    params = {
+        "category": args.category,
+        "limit": args.limit,
+    }
+    params.update(must_params)
+
+    with engine.begin() as conn:
+        df = pd.read_sql(text(sql), conn, params=params)
+
+    df.to_excel(output, index=False)
+
+    print(f"Exported: {output}")
+    print(f"Rows: {len(df)}")
+
+    if must_terms:
+        print(f"Must match any: {must_terms}")
+
+    if not df.empty:
+        print(df[[
+            "id", "name", "phone", "category",
+            "quality_score", "supplier_probability"
+        ]].head(30).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/010b_export_review_queue.py
+
+```python
+from openpyxl.worksheet.datavalidation import DataValidation
+from datetime import datetime
+
+import pandas as pd
+from sqlalchemy import text
+
+from core.db import engine
+
+
+def main():
+
+    sql = text("""
+        SELECT
+            id,
+            name,
+            website,
+            email,
+            phone,
+            category,
+            vendor_type,
+            supplier_probability,
+            buyer_probability,
+            final_decision_score,
+            final_decision,
+            quality_score,
+            status,
+
+            CASE
+                WHEN supplier_probability >= 0.7
+                     AND buyer_probability >= 0.7
+                THEN 'needs_review_conflict'
+
+                WHEN supplier_probability = 0
+                     AND buyer_probability = 0
+                THEN 'unknown_entity'
+
+                WHEN final_decision = 'review_required'
+                THEN 'manual_review'
+
+                ELSE 'check'
+            END AS suggested_action,
+
+            '' AS manual_decision,
+            '' AS manual_note
+
+        FROM core.vendors
+
+        WHERE
+            review_required = TRUE
+            OR (
+                supplier_probability >= 0.7
+                AND buyer_probability >= 0.7
+            )
+
+        ORDER BY
+            ABS(final_decision_score),
+            quality_score DESC,
+            id DESC
+    """)
+
+    df = pd.read_sql(sql, engine)
+
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    output = f"data/review_queue_{ts}.xlsx"
+
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+
+        df.to_excel(writer, index=False, sheet_name="review_queue")
+
+        workbook = writer.book
+        ws = writer.sheets["review_queue"]
+
+        dropdown = DataValidation(
+            type="list",
+            formula1='"keep_supplier,reject,needs_more_info,preferred_supplier,blacklist"',
+            allow_blank=True,
+        )
+
+        ws.add_data_validation(dropdown)
+
+        manual_decision_col = None
+
+        for idx, cell in enumerate(ws[1], start=1):
+
+            if cell.value == "manual_decision":
+                manual_decision_col = idx
+                break
+
+        if manual_decision_col:
+
+            col_letter = ws.cell(
+                row=1,
+                column=manual_decision_col
+            ).column_letter
+
+            dropdown_range = f"{col_letter}2:{col_letter}5000"
+
+            dropdown.add(dropdown_range)
+
+    print(f"Exported: {output}")
+    print(f"Rows: {len(df)}")
+
+    print(df.head(20).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/010c_import_review_decisions.py
+
+```python
+from datetime import datetime
+
+import pandas as pd
+from sqlalchemy import text
+
+from core.db import engine
+
+
+VALID_DECISIONS = {
+    "keep_supplier",
+    "reject",
+    "needs_more_info",
+    "preferred_supplier",
+    "blacklist",
+}
+
+
+def apply_decision(row):
+
+    decision = str(row.get("manual_decision") or "").strip()
+
+    if decision not in VALID_DECISIONS:
+        return None
+
+    update = {
+        "vendor_type": None,
+        "status": None,
+        "review_required": False,
+        "is_verified": False,
+    }
+
+    if decision == "keep_supplier":
+
+        update["vendor_type"] = "supplier"
+        update["status"] = "active"
+        update["is_verified"] = True
+
+    elif decision == "preferred_supplier":
+
+        update["vendor_type"] = "supplier"
+        update["status"] = "preferred_supplier"
+        update["is_verified"] = True
+
+    elif decision == "reject":
+
+        update["vendor_type"] = "buyer_entity"
+        update["status"] = "rejected_manual"
+
+    elif decision == "blacklist":
+
+        update["vendor_type"] = "blacklisted"
+        update["status"] = "blacklisted"
+
+    elif decision == "needs_more_info":
+
+        update["review_required"] = True
+        update["status"] = "needs_more_info"
+
+    return update
+
+
+def main():
+
+    import argparse
+
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--file",
+        required=True,
+    )
+
+    parser.add_argument(
+        "--reviewer",
+        default="procurement_team",
+    )
+
+    args = parser.parse_args()
+
+    df = pd.read_excel(args.file)
+
+    updated = 0
+    skipped = 0
+
+    for _, row in df.iterrows():
+
+        decision_data = apply_decision(row)
+
+        if not decision_data:
+            skipped += 1
+            continue
+
+        sql = text("""
+            UPDATE core.vendors
+            SET
+                vendor_type = COALESCE(:vendor_type, vendor_type),
+                status = :status,
+                review_required = :review_required,
+                is_verified = :is_verified,
+                manual_decision = :manual_decision,
+                manual_note = :manual_note,
+                reviewed_by = :reviewed_by,
+                reviewed_at = NOW()
+            WHERE id = :vendor_id
+        """)
+
+        with engine.begin() as conn:
+            conn.execute(sql, {
+                "vendor_id": int(row["id"]),
+                "manual_decision": row.get("manual_decision"),
+                "manual_note": row.get("manual_note"),
+                "reviewed_by": args.reviewer,
+                **decision_data,
+            })
+
+        updated += 1
+
+    print("\nDONE")
+    print("Updated:", updated)
+    print("Skipped:", skipped)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/011_generate_rfq_message.py
+
+```python
+import argparse
+
+from sqlalchemy import text
+
+from core.db import SessionLocal
+
+
+EMAIL_TEMPLATE = """
+Xin chào {vendor_name},
+
+Bên mình hiện đang tìm nhà cung cấp cho các sản phẩm sau:
+
+{product_lines}
+
+Mong nhận được:
+- bảng giá sỉ
+- MOQ
+- catalogue
+- thông tin giao hàng
+
+Xin cảm ơn.
+"""
+
+
+SOCIAL_TEMPLATE = """
+Chào shop,
+
+Bên mình đang tìm nguồn các sản phẩm:
+
+{product_lines}
+
+Cho mình xin:
+- bảng giá sỉ
+- MOQ
+- catalogue
+
+Cảm ơn shop.
+"""
+
+
+def build_product_lines(product_list, product_group):
+    products = product_list or product_group or ""
+
+    return "\n".join(
+        f"- {x.strip()}"
+        for x in products.split(",")
+        if x.strip()
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--campaign-id", type=int, required=True)
+    args = parser.parse_args()
+
+    db = SessionLocal()
+
+    rows = db.execute(
+        text("""
+            SELECT
+                t.id,
+                t.channel,
+                v.name,
+                c.product_group,
+                c.product_list
+            FROM core.rfq_targets t
+            JOIN core.vendors v
+              ON v.id = t.vendor_id
+            JOIN core.rfq_campaigns c
+              ON c.id = t.campaign_id
+            WHERE t.campaign_id = :campaign_id
+        """),
+        {"campaign_id": args.campaign_id}
+    ).fetchall()
+
+    generated = 0
+
+    for row in rows:
+        target_id = row[0]
+        channel = row[1]
+        vendor_name = row[2]
+        product_group = row[3]
+        product_list = row[4]
+
+        product_lines = build_product_lines(
+            product_list=product_list,
+            product_group=product_group,
+        )
+
+        if channel == "email":
+            message = EMAIL_TEMPLATE.format(
+                vendor_name=vendor_name,
+                product_lines=product_lines,
+            )
+        else:
+            message = SOCIAL_TEMPLATE.format(
+                product_lines=product_lines,
+            )
+
+        db.execute(
+            text("""
+                INSERT INTO core.rfq_messages (
+                    target_id,
+                    direction,
+                    message_text
+                )
+                VALUES (
+                    :target_id,
+                    'outbound',
+                    :message
+                )
+            """),
+            {
+                "target_id": target_id,
+                "message": message.strip(),
+            }
+        )
+
+        generated += 1
+        print(f"[GENERATED] target={target_id}")
+
+    db.commit()
+    db.close()
+
+    print("\nDONE")
+    print("Generated:", generated)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/012_export_rfq_campaign.py
+
+```python
+import argparse
+import pandas as pd
+from sqlalchemy import text
+
+from core.db import engine
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--campaign-id", type=int, required=True)
+    args = parser.parse_args()
+
+    sql = """
+        SELECT
+            c.id AS campaign_id,
+            c.name AS campaign_name,
+            v.id AS vendor_id,
+            v.name AS vendor_name,
+            v.phone,
+            v.email,
+            v.facebook_url,
+            t.channel,
+            t.contact_value,
+            t.send_status,
+            m.message_text
+        FROM core.rfq_targets t
+        JOIN core.rfq_campaigns c
+          ON c.id = t.campaign_id
+        JOIN core.vendors v
+          ON v.id = t.vendor_id
+        LEFT JOIN core.rfq_messages m
+          ON m.target_id = t.id
+         AND m.direction = 'outbound'
+        WHERE c.id = :campaign_id
+        ORDER BY t.id
+    """
+
+    df = pd.read_sql(
+        text(sql),
+        engine,
+        params={"campaign_id": args.campaign_id},
+    )
+
+    output = f"data/rfq_campaign_{args.campaign_id}.xlsx"
+
+    df.to_excel(output, index=False)
+
+    print(f"Exported: {output}")
+    print(f"Rows: {len(df)}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: scripts/init_db.py
+
+```python
+from sqlalchemy import text
+from core.db import engine, Base
+import core.models  # noqa
+
+
+def main():
+    with engine.begin() as conn:
+        conn.execute(text("CREATE SCHEMA IF NOT EXISTS raw"))
+        conn.execute(text("CREATE SCHEMA IF NOT EXISTS staging"))
+        conn.execute(text("CREATE SCHEMA IF NOT EXISTS core"))
+
+    Base.metadata.create_all(bind=engine)
+    print("Database initialized successfully")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+
+### FILE: services/image_sourcing/__init__.py
+
+```python
+
+```
+
+
+### FILE: services/image_sourcing/image_analyzer.py
+
+```python
+
+```
+
+
+### FILE: services/image_sourcing/prompt_builder.py
+
+```python
+
+```

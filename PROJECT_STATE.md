@@ -1,0 +1,6 @@
+- current database state
+- current scripts
+- current workflow
+- procurement terminology
+- verified insights
+- current bottlenecks

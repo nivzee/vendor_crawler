@@ -1,0 +1,151 @@
+from core.db import SessionLocal
+from core.models import Vendor
+from core.normalizer import normalize_text
+
+
+KEEP_TERMS = [
+    "thiết bị", "cong nghiep", "công nghiệp", "industrial",
+    "supplier", "distributor", "manufacturer", "factory",
+    "nha may", "nhà máy", "xưởng", "xuong",
+    "nội thất", "noi that", "furniture",
+    "hóa chất", "hoa chat", "chemical",
+    "inox", "pump", "máy", "may", "vật tư", "vat tu",
+    "dụng cụ", "dung cu", "cung cấp", "cung cap",
+    "công ty", "cong ty", "tnhh", "jsc", "joint stock",
+    "cp ", "cổ phần", "co phan",
+]
+
+REJECT_TERMS = [
+    "buffet", "bbq", "restaurant", "cafe", "coffee",
+    "nhà hàng", "nha hang", "quán", "quan ",
+    "hotel", "resort", "villa", "homestay",
+    "khách sạn", "khach san",
+    "palace", "wedding", "tiệc cưới", "tiec cuoi",
+    "trung tâm hội nghị", "trung tam hoi nghi",
+    "swimming pool", "bể bơi", "be boi", "hồ bơi", "ho boi",
+    "phòng khám", "phong kham",
+    "farm", "chay", "lẩu", "lau ", "sushi",
+]
+
+STRONG_KEEP_TERMS = [
+    "thiết bị công nghiệp",
+    "thiết bị bếp",
+    "bếp công nghiệp",
+    "hóa chất",
+    "chemical",
+    "nội thất",
+    "furniture",
+    "công ty",
+    "tnhh",
+    "jsc",
+    "joint stock",
+]
+
+STRONG_REJECT_TERMS = [
+    "buffet chay",
+    "wedding",
+    "tiệc cưới",
+    "swimming pool",
+    "bể bơi",
+    "nhà hàng",
+    "restaurant",
+    "hotel",
+    "resort",
+]
+
+
+def has_any(text, terms):
+    return any(t in text for t in terms)
+
+
+def score_vendor(v):
+    name = normalize_text(v.name) or ""
+    address = normalize_text(v.address) or ""
+    category = normalize_text(v.category) or ""
+    website = normalize_text(v.website) or ""
+    text = " ".join([name, address, category, website])
+
+    quality = 0
+    supplier_prob = 0.0
+    buyer_prob = 0.0
+    vendor_type = "unknown"
+    reject_reason = None
+
+    if v.phone:
+        quality += 20
+    if v.website:
+        quality += 15
+    if v.address:
+        quality += 10
+
+    if has_any(text, KEEP_TERMS):
+        quality += 30
+        supplier_prob += 0.55
+
+    if has_any(text, STRONG_KEEP_TERMS):
+        quality += 20
+        supplier_prob += 0.25
+
+    if has_any(text, REJECT_TERMS):
+        quality -= 35
+        buyer_prob += 0.65
+
+    if has_any(text, STRONG_REJECT_TERMS):
+        quality -= 30
+        buyer_prob += 0.25
+
+    quality = max(0, min(100, quality))
+    supplier_prob = max(0, min(1, supplier_prob))
+    buyer_prob = max(0, min(1, buyer_prob))
+
+    if buyer_prob >= 0.70 and supplier_prob < 0.55:
+        vendor_type = "buyer_entity"
+        reject_reason = "buyer_entity"
+    elif supplier_prob >= 0.55:
+        vendor_type = "supplier"
+    elif v.phone and v.address:
+        vendor_type = "possible_supplier"
+    else:
+        vendor_type = "unknown"
+
+    return vendor_type, quality, supplier_prob, buyer_prob, reject_reason
+
+
+def main():
+    db = SessionLocal()
+    vendors = db.query(Vendor).all()
+
+    updated = 0
+    rejected = 0
+    kept = 0
+
+    for v in vendors:
+        vendor_type, quality, supplier_prob, buyer_prob, reject_reason = score_vendor(v)
+
+        v.vendor_type = vendor_type
+        v.quality_score = quality
+        v.supplier_probability = supplier_prob
+        v.buyer_probability = buyer_prob
+        v.reject_reason = reject_reason
+
+        if reject_reason and not v.is_verified:
+            v.status = "rejected_by_rule"
+            rejected += 1
+        else:
+            if v.status == "rejected_by_rule" and not reject_reason:
+                v.status = "active"
+            kept += 1
+
+        updated += 1
+
+    db.commit()
+    db.close()
+
+    print("DONE")
+    print(f"Updated: {updated}")
+    print(f"Kept: {kept}")
+    print(f"Rejected by rule: {rejected}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,116 @@
+{
+  "pool_furniture": {
+    "keep_terms": [
+      "outdoor furniture",
+      "patio furniture",
+      "rattan",
+      "sunbed",
+      "lounger",
+      "pool chair",
+      "deck chair",
+      "garden furniture",
+      "aluminum furniture",
+      "rope furniture",
+      "nội thất",
+      "furniture",
+      "ngoại thất",
+      "intex",
+      "ghế hơi",
+      "đệm hơi",
+      "phao bơi",
+      "intex",
+      "ghế hơi",
+      "đệm hơi",
+      "phao bơi",
+      "intex",
+      "ghế hơi",
+      "đệm hơi",
+      "phao bơi"
+    ],
+    "reject_terms": [
+      "swimming pool",
+      "pool cafe",
+      "pool villa",
+      "resort",
+      "hotel",
+      "homestay"
+    ]
+  },
+  "Dụng cụ bếp chính": {
+    "keep_terms": [
+      "bếp công nghiệp",
+      "thiết bị bếp",
+      "inox",
+      "horeca",
+      "kitchen equipment",
+      "máy thực phẩm",
+      "industrial kitchen",
+      "food equipment",
+      "máy đóng gói",
+      "thiết bị dụng cụ tiệc buffet",
+      "dụng cụ tiệc buffet",
+      "showroom thiết bị",
+      "thiết bị dụng cụ tiệc buffet",
+      "dụng cụ tiệc buffet",
+      "showroom thiết bị",
+      "thiết bị dụng cụ tiệc buffet",
+      "dụng cụ tiệc buffet",
+      "showroom thiết bị"
+    ],
+    "reject_terms": [
+      "restaurant",
+      "bbq",
+      "quán ăn",
+      "nhà hàng",
+      "cafe"
+    ]
+  },
+  "Dụng cụ bếp bánh": {
+    "keep_terms": [
+      "bakery equipment",
+      "làm bánh",
+      "máy trộn",
+      "oven",
+      "baking",
+      "food machinery"
+    ],
+    "reject_terms": [
+      "tiệm bánh",
+      "bakery cafe",
+      "buffet",
+      "quán bánh"
+    ]
+  },
+  "HK-Hoá Chất": {
+    "keep_terms": [
+      "chemical",
+      "hóa chất",
+      "cleaning",
+      "detergent",
+      "laundry",
+      "housekeeping",
+      "sanitizer"
+    ],
+    "reject_terms": [
+      "spa",
+      "clinic",
+      "phòng khám"
+    ]
+  },
+  "beer": {
+    "keep_terms": [
+      "brewery",
+      "bia",
+      "distributor",
+      "wholesale",
+      "beverage",
+      "import"
+    ],
+    "reject_terms": [
+      "beer club",
+      "beer restaurant",
+      "pub",
+      "bar"
+    ]
+  }
+}
